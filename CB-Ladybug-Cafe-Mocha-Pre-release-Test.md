@@ -11,6 +11,7 @@ CB-Tumblebug: https://github.com/cloud-barista/cb-tumblebug/releases/tag/v0.3.12
 |AWS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |Azure|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
 |GCP|PASS|PASS|PASS|PASS|PASS|PASS|PASS|PASS|
+
 비고: Azure의 경우 느린 VM 생성 및 삭제 속도를 보임
 
 ## Test Scripts
