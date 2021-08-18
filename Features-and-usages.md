@@ -17,9 +17,11 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 * [CB-Spider's features and usages](https://github.com/cloud-barista/cb-spider/wiki/features-and-usages)
 * [CB-Tumblebug's features and usages](https://github.com/cloud-barista/cb-tumblebug/wiki/features-and-usages)
 
-상기 사전 작업은 아래의 설명을 통해 비교적 간단히 수행해볼 수 있다.
+상기 사전 작업은 아래의 자료를 참고하여 수행해 볼 수 있으며, 다음 절에 설명된 CB-Ladybug의 REST API를 손쉽게 호출할 수 있는 스크립트도 확인할 수 있다.
 * [클라우드 연결 정보 등록](https://github.com/cloud-barista/cb-ladybug/tree/master/docs/test#cloud-connection-info-%EB%93%B1%EB%A1%9D)
 * [네임스페이스 생성](https://github.com/cloud-barista/cb-ladybug/tree/master/docs/test#namespace-%EB%93%B1%EB%A1%9D)
+* [REST API 활용 참조 스크립트](https://github.com/cloud-barista/cb-ladybug/tree/master/docs/test#test-1)
+
 
 ***
 
