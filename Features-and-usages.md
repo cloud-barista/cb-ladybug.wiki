@@ -44,7 +44,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
     * count: 워커 노드의 수. 예시) 1
     * spec: 워커 노드들의 사양이며, 해당 클라우드에서 제공되는 사양 정보가 기재되어야 함. 예시) t2.small
   * 각 노드의 이름은 클러스터 이름을 기반으로 자동 생성된다.
-* API 활용 예시
+* API 활용 예시 (참고: [cluster-create.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/cluster-create.sh))
   * REST API: Create a Cluster
     ```
     # 연결 정보(config-aws-ap-northeast-1, config-aws-ap-northeast-2) 및 네임스페이스(cb-ladybug-ns) 사전 등록 완료
@@ -87,7 +87,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 ### 2. 멀티클라우드 쿠버네티스 클러스터 목록 확인
 
 * 사용자는 생성한 멀티클라우드 쿠버네티스 클러스터들의 목록을 확인할 수 있다.
-* API 활용 예시
+* API 활용 예시 (참고: [cluster-list.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/cluster-list.sh))
   * REST API: List Clusters
     ```
     $ curl -sX GET http://localhost:8080/ladybug/ns/cb-ladybug-ns/clusters \
@@ -98,7 +98,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 
 * 사용자는 생성한 멀티클라우드 쿠버네티스 클러스터의 정보를 확인할 수 있다.
 * 결과로 수신한 자료에 쿠버네티스 접속 정보(.clusterConfig 필드)가 포함되어 있으며, 이를 통해 해당 쿠버네티스에 접속할 수 있다.
-* API 활용 예시
+* API 활용 예시 (참고: [cluster-get.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/cluster-get.sh))
   * REST API: Get a Cluster
     ```
     $ curl -sX GET http://localhost:8080/ladybug/ns/cb-ladybug-ns/clusters/cluster-01 \
@@ -113,7 +113,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 ### 4. 멀티클라우드 쿠버네티스 클러스터 삭제
 
 * 사용자는 생성한 멀티클라우드 쿠버네티스 클러스터를 삭제할 수 있다.
-* API 활용 예시
+* API 활용 예시 (참고: [cluster-delete.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/cluster-delete.sh))
   * REST API: Delete a Cluster
     ```
     $ curl -sX DELETE http://localhost:8080/ladybug/ns/cb-ladybug-ns/clusters/cluster-01 \
@@ -128,7 +128,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
     * connection: 워커 노드가 생성될 클라우드 접속 정보. 예시) config-aws-ap-northeast-1
     * count: 워커 노드의 수. 예시) 1
     * spec: 워커 노드들의 사양이며, 해당 클라우드에서 제공되는 사양 정보가 기재되어야 함. 예시) t2.small
-* API 활용 예시
+* API 활용 예시 (참고: [node-add.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/node-add.sh))
   * REST API: Add Nodes
     ```
     $ curl -sX POST http://localhost:8080/ladybug/ns/cb-ladybug-ns/clusters/cluster-01/nodes \
@@ -152,7 +152,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 ### 6. 멀티클라우드 쿠버네티스 클러스터에서 노드 목록 확인
 
 * 사용자는 멀티클라우드 쿠버네티스 클러스터에 포함된 노드 목록을 확인할 수 있다.
-* API 활용 예시
+* API 활용 예시 (참고: [node-list.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/node-list.sh))
   * REST API: List Nodes
     ```
     $ curl -sX GET http://localhost:8080/ladybug/ns/cb-ladybug-ns/clusters/cluster-01/nodes \
@@ -162,7 +162,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 ### 7. 멀티클라우드 쿠버네티스 클러스터에서 노드 정보 확인
 
 * 사용자는 멀티클라우드 쿠버네티스 클러스터에 포함된 노드의 정보를 확인할 수 있다.
-* API 활용 예시
+* API 활용 예시 (참고: [node-get.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/node-get.sh))
   * REST API: Get a Node
     ```
     $ curl -sX GET http://localhost:8080/ladybug/ns/cb-ladybug-ns/clusters/cluster-01/nodes/cluster-01-cluster-01-w-1-rw7mc \
@@ -172,7 +172,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 ### 8. 멀티클라우드 쿠버네티스 클러스터에서 노드 삭제
 
 * 사용자는 멀티클라우드 쿠버네티스 클러스터에 포함된 노드의 정보를 확인할 수 있다.
-* API 활용 예시
+* API 활용 예시 (참고: [node-remove.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/node-remove.sh))
   * REST API: Remove a Node
     ```
     $ curl -sX DELETE http://localhost:8080/ladybug/ns/cb-ladybug-ns/clusters/cluster-01/nodes/cluster-01-cluster-01-w-1-rw7mc \
