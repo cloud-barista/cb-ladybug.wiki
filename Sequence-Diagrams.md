@@ -1,5 +1,3 @@
-# Sequence Diagrams
-
 * [Initialize cloud connection info.](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/cloud-barista/cb-ladybug/master/docs/design/init-cloud-connection.puml)
 
 ![Initialize cloud connection info.](https://user-images.githubusercontent.com/35829386/131612297-b81c2b20-1dbd-43c3-b946-1c9f7559be57.png)
