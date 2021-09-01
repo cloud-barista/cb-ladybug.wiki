@@ -3,8 +3,8 @@
 * Overview
 * [Features](Features-and-usages)
 * Design
-  * Sequence diagram
-  * Object diagram
+  * Architecture
+  * Diagrams
 * User Guide
   * Installation
   * Usage
