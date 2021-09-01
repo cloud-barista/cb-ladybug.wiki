@@ -7,7 +7,7 @@
   * [Sequence Diagrams](Sequence-Diagrams)
   * [Entities](Entities)
 * User Guide
-  * Installation
+  * [Installation](Installation)
   * Usage
     * Prerequisites
     * API Specification
