@@ -1,6 +1,6 @@
-***
-### [CB-Ladybug 활용 개요]
-***
+## Introduction
+
+그림에서 보는 바와 같이, 사용자는 필요에 따라 CB-Ladybug를 이용하여 멀티클라우드 상에 애플리케이션 실행환경인 쿠버네티스 클러스터를 여러 개 생성할 수 있으며, 사용자는 해당 쿠버네티스 클러스터에 접근하여 기존과 동일한 방식으로 쿠버네티스 클러스터를 활용할 수 있다.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/25163268/129825854-86375fc2-ee55-458a-973a-f98f1af69d35.png" width="800" alt=""MCKS개요도" />
@@ -9,9 +9,7 @@
 </p>
 
 
-그림에서 보는 바와 같이, 사용자는 필요에 따라 CB-Ladybug를 이용하여 멀티클라우드 상에 애플리케이션 실행환경인 쿠버네티스 클러스터를 여러 개 생성할 수 있으며, 사용자는 해당 쿠버네티스 클러스터에 접근하여 기존과 동일한 방식으로 쿠버네티스 클러스터를 활용할 수 있다.
-
-***
+## Dependencies
 
 CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 필요하고, 멀티클라우드 연결을 위한 연결 설정 정보 등록이나 네임스페이스 생성 등 몇 가지 사전 작업이 필요하다. CB-Spider와 CB-Tumblebug에서 생성해야 할 항목들에 관한 상세한 내용은 아래 링크를 통해 확인할 수 있다.
 * [CB-Spider's features and usages](https://github.com/cloud-barista/cb-spider/wiki/features-and-usages)
@@ -23,9 +21,9 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 * [REST API 활용 참조 스크립트](https://github.com/cloud-barista/cb-ladybug/tree/master/docs/test#test-1)
 
 
-***
+## Features
 
-### 1. 멀티클라우드 쿠버네티스 클러스터 생성
+### 멀티클라우드 쿠버네티스 클러스터 생성
 
 * 사용자는 쿠버네티스 클러스터를 구성할 노드들의 실제 영역 설정 정보(클라우드 연결 정보)와 각 노드들의 사양(Spec), 수량, 그리고 쿠버네티스 CNI 정보 등을 제공하여 멀티클라우드 쿠버네티스 클러스터를 생성할 수 있다.
 * 클러스터 생성시 주요 입력 정보는 다음과 같다.
@@ -84,7 +82,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
       }
     ```
 
-### 2. 멀티클라우드 쿠버네티스 클러스터 목록 확인
+### 멀티클라우드 쿠버네티스 클러스터 목록 확인
 
 * 사용자는 생성한 멀티클라우드 쿠버네티스 클러스터들의 목록을 확인할 수 있다.
 * API 활용 예시 (참고: [cluster-list.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/cluster-list.sh))
@@ -94,7 +92,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
       -H 'Content-Type: application/json'
     ```
 
-### 3. 멀티클라우드 쿠버네티스 클러스터 정보 및 쿠버네티스 접속 정보 확인
+### 멀티클라우드 쿠버네티스 클러스터 정보 및 쿠버네티스 접속 정보 확인
 
 * 사용자는 생성한 멀티클라우드 쿠버네티스 클러스터의 정보를 확인할 수 있다.
 * 결과로 수신한 자료에 쿠버네티스 접속 정보(.clusterConfig 필드)가 포함되어 있으며, 이를 통해 해당 쿠버네티스에 접속할 수 있다.
@@ -110,7 +108,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
       -H 'Content-Type: application/json' | jq -r ".clusterConfig" > kubeconfig.yaml
     ```
 
-### 4. 멀티클라우드 쿠버네티스 클러스터 삭제
+### 멀티클라우드 쿠버네티스 클러스터 삭제
 
 * 사용자는 생성한 멀티클라우드 쿠버네티스 클러스터를 삭제할 수 있다.
 * API 활용 예시 (참고: [cluster-delete.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/cluster-delete.sh))
@@ -120,7 +118,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
       -H 'Content-Type: application/json'
     ```
 
-### 5. 멀티클라우드 쿠버네티스 클러스터에 노드 추가
+### 멀티클라우드 쿠버네티스 클러스터에 노드 추가
 
 * 사용자는 기존 멀티클라우드 쿠버네티스 클러스터에 신규 노드를 추가할 수 있다.
 * 노드 추가시 주요 입력 정보는 다음과 같다.
@@ -149,7 +147,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
       }
     ```
 
-### 6. 멀티클라우드 쿠버네티스 클러스터에서 노드 목록 확인
+### 멀티클라우드 쿠버네티스 클러스터에서 노드 목록 확인
 
 * 사용자는 멀티클라우드 쿠버네티스 클러스터에 포함된 노드 목록을 확인할 수 있다.
 * API 활용 예시 (참고: [node-list.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/node-list.sh))
@@ -159,7 +157,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
       -H 'Content-Type: application/json'
     ```
 
-### 7. 멀티클라우드 쿠버네티스 클러스터에서 노드 정보 확인
+### 멀티클라우드 쿠버네티스 클러스터에서 노드 정보 확인
 
 * 사용자는 멀티클라우드 쿠버네티스 클러스터에 포함된 노드의 정보를 확인할 수 있다.
 * API 활용 예시 (참고: [node-get.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/node-get.sh))
@@ -169,7 +167,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
       -H 'Content-Type: application/json'
     ```
 
-### 8. 멀티클라우드 쿠버네티스 클러스터에서 노드 삭제
+### 멀티클라우드 쿠버네티스 클러스터에서 노드 삭제
 
 * 사용자는 멀티클라우드 쿠버네티스 클러스터에 포함된 노드의 정보를 확인할 수 있다.
 * API 활용 예시 (참고: [node-remove.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/node-remove.sh))
