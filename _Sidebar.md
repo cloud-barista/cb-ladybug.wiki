@@ -4,7 +4,7 @@
 * [Features](Features-and-usages)
 * Design
   * Architecture
-  * Diagrams
+  * [Diagrams](design-diagrams)
 * User Guide
   * Installation
   * Usage
