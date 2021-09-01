@@ -10,7 +10,7 @@ $ cp -r cb-operator/docker-compose-mode-files $(pwd)/data
 $ mkdir -p data/data/
 ```
 
-### "docker-compose"
+### If you're using "docker-compose"
 
 * Create a docker-compose.yaml
 
@@ -64,7 +64,7 @@ $ docker-compose -f docker-compose.yaml up -d
 $ docker-compose -f docker-compose.yaml down
 ```
 
-### "docker run"
+### If you're using "docker run"
 
 * start-up
 
