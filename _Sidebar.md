@@ -4,7 +4,8 @@
 * [Features](Features-and-usages)
 * Design
   * Architecture
-  * [Diagrams](Diagrams)
+  * [Sequence Diagrams](Sequence-Diagrams)
+  * [Entities](Entities)
 * User Guide
   * Installation
   * Usage
