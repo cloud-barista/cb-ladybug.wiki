@@ -10,7 +10,7 @@
   * [Installation](Installation)
   * Usage
     * Prerequisites
-    * API Specification
+    * [API Specification](API-Specification)
   * Supported Cloud Providers
 * Developer Guide
   * [Getting started](Getting-started)
