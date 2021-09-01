@@ -3,7 +3,7 @@
 * Overview
 * [Features](Features-and-usages)
 * Design
-  * Architecture
+  * [Architecture](Architecture)
   * [Sequence Diagrams](Sequence-Diagrams)
   * [Entities](Entities)
 * User Guide
