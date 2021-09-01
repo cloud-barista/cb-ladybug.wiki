@@ -1,7 +1,13 @@
 ## Prerequisites
 * [Install Docker Engine](https://docs.docker.com/engine/install/)
 
-## Install on docker
+## Install 
+
+* See [cb-operator](https://github.com/cloud-barista/cb-operator).
+* "cb-operator" is the operation tool for Cloud-Barista system runtime.
+
+
+## Installing manually
 
 * get configuration files
 ```
