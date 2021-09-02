@@ -1,16 +1,18 @@
-## Cloud Connection Info.
+## Prerequisites
 
-* MCKS를 활용하기 위해서는 "Cloud Connection Info." 가 등록되어 있어야 한다.
-* "Cloud Connection Info." 은 ***Cloud Driver***, ***Credential***, ***Region*** 정보가 필요
+* Cloud Connection Info.
+  * Cloud Driver
+  * Credential
+  * Region
 
-## Get "Cloud Connection Info." list
+## Create a "Cloud Connection Info."
+
+* Get "Cloud Connection Info." list
 
 ```
 $ curl -sX GET -H "Content-Type: application/json" http://localhost:1024/spider/connectionconfig
 ```
 
-
-## Create a "Cloud Connection Info."
 
 ### Create a cloud-driver
 
