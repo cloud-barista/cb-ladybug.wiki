@@ -1,5 +1,180 @@
-상기 사전 작업은 아래의 자료를 참고하여 수행해 볼 수 있으며, 다음 절에 설명된 CB-Ladybug의 REST API를 손쉽게 호출할 수 있는 스크립트도 확인할 수 있다.
+## Cloud Connection Info.
 
-클라우드 연결 정보 등록
-네임스페이스 생성
-REST API 활용 참조 스크립트
+* MCKS를 활용하기 위해서는 "Cloud Connection Info." 가 등록되어 있어야 한다.
+* "Cloud Connection Info." 은 ***Cloud Driver***, ***Credential***, ***Region*** 정보가 필요
+
+## Get "Cloud Connection Info." list
+
+```
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1024/spider/connectionconfig
+```
+
+
+## Create a "Cloud Connection Info."
+
+### Create a cloud-driver
+
+* **AWS**
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/driver -d @- <<EOF
+{
+  "DriverName"        : "<Cloud Driver Name>",
+  "ProviderName"      : "AWS",
+  "DriverLibFileName" : "aws-driver-v1.0.so"
+}
+```
+
+* **GCP**
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/driver -d @- <<EOF
+{
+  "DriverName"        : "<Cloud Driver Name>",
+  "ProviderName"      : "GCP",
+  "DriverLibFileName" : "gcp-driver-v1.0.so"
+}
+```
+
+* **Azure**
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/driver -d @- <<EOF
+{
+  "DriverName"        : "<Cloud Driver Name>",
+  "ProviderName"      : "AZURE",
+  "DriverLibFileName" : "azure-driver-v1.0.so"
+}
+```
+
+* **Alibaba**
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/driver -d @- <<EOF
+{
+  "DriverName"        : "<Cloud Driver Name>",
+  "ProviderName"      : "ALIBABA",
+  "DriverLibFileName" : "alibaba-driver-v1.0.so"
+}
+```
+
+### Create a credential
+
+* **AWS**  _([more information](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html))_
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/credential -d @- <<EOF
+{
+  "CredentialName"   : "<Credential Name>",
+  "ProviderName"     : "AWS",
+  "KeyValueInfoList" : [
+    {"Key" : "ClientId",       "Value" : "<aws_secret_access_key>"},
+    {"Key" : "ClientSecret",   "Value" : "<aws_access_key_id>"}
+  ]
+}
+```
+
+* **GCP** _([more information](https://cloud.google.com/iam/docs/creating-managing-service-account-keys))_
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/credential -d @- <<EOF
+{
+  "CredentialName"   : "<Credential Name>",
+  "ProviderName"     : "GCP",
+  "KeyValueInfoList" : [
+    {"Key" : "ProjectID",   "Value" : "<project_id>"},
+    {"Key" : "ClientEmail", "Value" : "<client_email>"},
+    {"Key" : "PrivateKey",  "Value" : "<private_key>"}
+  ]
+}
+```
+
+* **Azure** _([more information](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal))_
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/credential -d @- <<EOF
+{
+  "CredentialName"   : "<Credential Name>",
+  "ProviderName"     : "AZURE",
+  "KeyValueInfoList" : [
+    {"Key" : "ClientId",        "Value" : "<clientId>"},
+    {"Key" : "ClientSecret",    "Value" : "<clientSecret>"},
+    {"Key" : "TenantId",        "Value" : "<tenantId>"},
+    {"Key" : "SubscriptionId",  "Value" : "<subscriptionId>"}
+  ]
+}
+```
+
+* **Alibaba** _([more information](https://www.alibabacloud.com/help/doc-detail/53045.htm))_
+
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/credential -d @- <<EOF
+{
+  "CredentialName"   : "<Credential Name>",
+  "ProviderName"     : "ALIBABA",
+  "KeyValueInfoList" : [
+    {"Key" : "ClientId",       "Value" : "<AccessKey ID>"},
+    {"Key" : "ClientSecret",   "Value" : "<AccessKey secret>"}
+  ]
+}
+```
+
+### Create a region
+
+* **AWS**  _([more information](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html))_
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/region -d @- <<EOF
+{
+  "RegionName"       : "<Region Name>",
+  "ProviderName"     : "AWS", 
+  "KeyValueInfoList" : [
+    {"Key" : "Region", "Value" : "<region>"},
+    {"Key" : "ResourceGroup", "Value" : "<resource group>"}
+  ]
+}
+```
+
+* **GCP**  _([more information](https://cloud.google.com/compute/docs/regions-zones))_
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/region -d @- <<EOF
+{
+  "RegionName"       : "<Region Name>",
+  "ProviderName"     : "GCP", 
+  "KeyValueInfoList" : [
+    {"Key" : "Region", "Value" : "<region>"},
+    {"Key" : "Zone",   "Value" : "<zone>"}
+  ]
+}
+```
+
+* **Azure**  _([more information](https://docs.microsoft.com/en-us/azure/availability-zones/az-region))_
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/region -d @- <<EOF
+{
+  "RegionName"       : "<Region Name>",
+  "ProviderName"     : "AZURE", 
+  "KeyValueInfoList" : [
+    {"Key" : "Region", "Value" : "<region>"},
+    {"Key" : "Zone",   "Value" : "<zone>"}
+  ]
+}
+```
+
+* **Alibaba**  _([more information](https://www.alibabacloud.com/help/doc-detail/89155.htm))_
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/region -d @- <<EOF
+{
+  "RegionName"       : "<Region Name>",
+  "ProviderName"     : "ALIBABA", 
+  "KeyValueInfoList" : [
+    {"Key" : "Region", "Value" : "<region>"},
+    {"Key" : "Zone",   "Value" : "<zone>"}
+  ]
+}
+```
+
+### Create a connection info. 
+
+```
+$ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spider/connectionconfig -d @- <<EOF
+{
+	"ConfigName"     : "<Connection Info. Name>",
+	"ProviderName"   : "<CSP>", 
+	"DriverName"     : "<Cloud Driver Name>", 
+	"CredentialName" : "<Credential Name>", 
+	"RegionName"     : "<Region Name>"
+}
+```
