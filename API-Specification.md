@@ -13,9 +13,9 @@
 * Go API는 gRPC(google RPC) 기반으로 개발되었으며, 통신 속도가 빠르고 개발 언어 확장이 가능하다. 
 
 ## Specification and Examples
-  | Version | REST API | Go API| CLI Tool | Release Date |
-  |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-  | v0.4.0           | [Swagger doc](https://cloud-barista.github.io/rest-api/v0.4.0/ladybug/)          | [Examples](https://github.com/cloud-barista/cb-ladybug/wiki/Go-API-Examples)          | [CLI Spec](CLI-Command-Specs) &nbsp;&nbsp;[Examples](https://github.com/cloud-barista/cb-ladybug/wiki/CLI-Examples)          | Jun 2021          |
-  | v0.3.0         | [Swagger doc](https://cloud-barista.github.io/rest-api/v0.3.0/ladybug/)          | [Examples](https://github.com/cloud-barista/cb-ladybug/wiki/Go-API-Examples)          |  -         |  Dec 2020         |
-
-
+### v0.4.0 (CafeMocha)
+* Jun 2021
+* See [REST API v0.4.0](https://cloud-barista.github.io/rest-api/v0.4.0/ladybug/) page.
+### v0.3.0 (Expresso)
+* Dec 2020
+* See [REST API v0.3.0](https://cloud-barista.github.io/rest-api/v0.3.0/ladybug/) page.
