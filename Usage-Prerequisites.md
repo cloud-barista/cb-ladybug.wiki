@@ -5,7 +5,7 @@
   * Credential
   * Region
 
-## Create a "Cloud Connection Info."
+## Create a "Cloud Connection Info." with "REST-API"
 
 * Get "Cloud Connection Info." list
 
