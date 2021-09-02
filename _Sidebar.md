@@ -1,9 +1,9 @@
 ### Table of contents
 
-* [Overview](Home)
-* [Features](Features-and-usages)
+* [Overview:TBD](Home)
+* [Features:TBD](Features-and-usages)
 * Design
-  * [Architecture](Architecture)
+  * [Architecture:TBD](Architecture)
   * [Sequence Diagrams](Sequence-Diagrams)
   * [Entities](Entities)
 * User Guide
