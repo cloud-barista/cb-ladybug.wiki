@@ -22,6 +22,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
   "ProviderName"      : "AWS",
   "DriverLibFileName" : "aws-driver-v1.0.so"
 }
+EOF
 ```
 
 * **GCP**
@@ -32,6 +33,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
   "ProviderName"      : "GCP",
   "DriverLibFileName" : "gcp-driver-v1.0.so"
 }
+EOF
 ```
 
 * **Azure**
@@ -42,6 +44,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
   "ProviderName"      : "AZURE",
   "DriverLibFileName" : "azure-driver-v1.0.so"
 }
+EOF
 ```
 
 * **Alibaba**
@@ -52,6 +55,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
   "ProviderName"      : "ALIBABA",
   "DriverLibFileName" : "alibaba-driver-v1.0.so"
 }
+EOF
 ```
 
 ### Create a credential
@@ -67,6 +71,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
     {"Key" : "ClientSecret",   "Value" : "<aws_access_key_id>"}
   ]
 }
+EOF
 ```
 
 * **GCP** _([more information](https://cloud.google.com/iam/docs/creating-managing-service-account-keys))_
@@ -81,6 +86,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
     {"Key" : "PrivateKey",  "Value" : "<private_key>"}
   ]
 }
+EOF
 ```
 
 * **Azure** _([more information](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal))_
@@ -96,6 +102,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
     {"Key" : "SubscriptionId",  "Value" : "<subscriptionId>"}
   ]
 }
+EOF
 ```
 
 * **Alibaba** _([more information](https://www.alibabacloud.com/help/doc-detail/53045.htm))_
@@ -110,6 +117,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
     {"Key" : "ClientSecret",   "Value" : "<AccessKey secret>"}
   ]
 }
+EOF
 ```
 
 ### Create a region
@@ -125,6 +133,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
     {"Key" : "ResourceGroup", "Value" : "<resource group>"}
   ]
 }
+EOF
 ```
 
 * **GCP**  _([more information](https://cloud.google.com/compute/docs/regions-zones))_
@@ -138,6 +147,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
     {"Key" : "Zone",   "Value" : "<zone>"}
   ]
 }
+EOF
 ```
 
 * **Azure**  _([more information](https://docs.microsoft.com/en-us/azure/availability-zones/az-region))_
@@ -151,6 +161,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
     {"Key" : "Zone",   "Value" : "<zone>"}
   ]
 }
+EOF
 ```
 
 * **Alibaba**  _([more information](https://www.alibabacloud.com/help/doc-detail/89155.htm))_
@@ -164,6 +175,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
     {"Key" : "Zone",   "Value" : "<zone>"}
   ]
 }
+EOF
 ```
 
 ### Create a connection info. 
@@ -177,4 +189,5 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
 	"CredentialName" : "<Credential Name>", 
 	"RegionName"     : "<Region Name>"
 }
+EOF
 ```
