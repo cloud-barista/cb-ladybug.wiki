@@ -1,4 +1,4 @@
-## Installation
+## Installing using _cb-operator_
 
 * See [cb-operator](https://github.com/cloud-barista/cb-operator).
 * "cb-operator" is the operation tool for Cloud-Barista system runtime.
