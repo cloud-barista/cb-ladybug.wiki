@@ -43,3 +43,10 @@ $ curl -s  http://localhost:8080/ladybug/healthy -o /dev/null -w "code:%{http_co
 
 code:200
 ```
+
+### Build gRPC client(cbadm)
+
+```
+$ go build -o cbadm src/grpc-api/cbadm/cbadm.go
+$ chmod +x cbadm
+```
