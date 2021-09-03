@@ -36,7 +36,7 @@ $ export CBSTORE_ROOT="$(pwd)"
 $ nohup ./cb-ladybug & > /dev/null
 ```
 
-### Test
+### Verify
 
 ```
 $ curl -s  http://localhost:8080/ladybug/healthy -o /dev/null -w "code:%{http_code}"
