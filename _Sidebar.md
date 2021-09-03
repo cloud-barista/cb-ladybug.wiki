@@ -10,7 +10,7 @@
   * [Installation](Installation)
   * Usage
     * [Prerequisites](Usage-Prerequisites)
-    * [How to use _REST-API_:TBD](How-to-use-rest-api)
+    * [How to use _REST-API_](How-to-use-rest-api)
     * [API Specification](API-Specification)
   * Supported Cloud Providers
 * Developer Guide
