@@ -1,11 +1,13 @@
 ## Prerequisites
 
-* Cloud Connection Info.
+* Cloud Connection Info. (CB-Spider)
   * Cloud Driver
   * Credential
   * Region
+* Cloud-Barista Namespace (CB-Tumblebug)
 
-## Create a "Cloud Connection Info." with "REST-API"
+
+## Create a _"Cloud Connection Info."_ with _"REST-API"_
 
 * Get "Cloud Connection Info." list
 
@@ -193,3 +195,12 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
 }
 EOF
 ```
+
+## Create a _"Cloud-Barista Namespace"_ with _"REST-API"_
+
+	curl -sX POST   http://localhost:1323/tumblebug/ns -H "${c_AUTH}" -H "${c_CT}" -d @- <<EOF
+	{
+	"name"        : "<Cloud-Barista Namespace Name>",
+	"description" : ""
+	}
+
