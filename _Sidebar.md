@@ -11,6 +11,7 @@
   * Usage
     * [Prerequisites](Usage-Prerequisites)
     * [How to use _REST-API_](How-to-use-REST-API)
+    * [How to use _gRPC_](How-to-use-gRPC)
     * [API Specification](API-Specification)
   * Supported Cloud Providers
 * Developer Guide
