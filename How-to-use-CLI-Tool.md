@@ -1,4 +1,4 @@
-## Build gRPC Client (cbadm)
+## Build a CLI Tool(cbadm)
 
 ```
 $ git clone https://github.com/cloud-barista/cb-ladybug.git
@@ -6,6 +6,27 @@ $ cd cb-ladybug
 $ go build -o cbadm src/grpc-api/cbadm/cbadm.go
 $ chmod +x cbadm
 ```
+
+## Usage
+
+```
+cbadm [command]
+```
+* Available Commands:
+  * cluster     This is a manageable command for cluster
+  * completion  generate the autocompletion script for the specified shell
+  * healthy     This is a healthy command for checking ladybug
+  * help        Help about any command
+  * node        This is a manageable command for node
+  * version     This is a version command for cbadm
+
+* Flags:
+  * -c, --config string   config file (default "./grpc_conf.yaml")
+  * -h, --help            help for cbadm
+  * -i, --input string    input format (json/yaml) (default "yaml")
+  * -o, --output string   output format (json/yaml) (default "yaml")
+
+* Use "cbadm [command] --help" for more information about a command.
 
 
 ## Create a cluster
