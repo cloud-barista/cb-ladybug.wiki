@@ -13,7 +13,7 @@
     * [How to use _REST-API_](How-to-use-REST-API)
     * [How to use _CLI Tool_](How-to-use-CLI-Tool)
     * [API Specification](API-Specification)
-  * [Supported Cloud Providers](Supported Cloud Providers)
+  * [Supported Cloud Providers](Supported-Cloud-Providers)
 * Developer Guide
   * [Getting started](Getting-started)
   * [Contribution](Contribution)
