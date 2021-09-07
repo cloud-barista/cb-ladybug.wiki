@@ -3,7 +3,7 @@
 * [Overview](Home)
 * [Features](Features-and-usages)
 * Design
-  * [Architecture:TBD](Architecture)
+  * [Architecture](Architecture)
   * [Sequence Diagrams](Sequence-Diagrams)
   * [Entities](Entities)
 * User Guide
