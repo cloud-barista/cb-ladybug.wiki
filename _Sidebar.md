@@ -1,7 +1,7 @@
 ### Table of contents
 
-* [Overview:TBD](Home)
-* [Features:TBD](Features-and-usages)
+* [Overview](Home)
+* [Features](Features-and-usages)
 * Design
   * [Architecture:TBD](Architecture)
   * [Sequence Diagrams](Sequence-Diagrams)
