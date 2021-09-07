@@ -1,5 +1,5 @@
 Table of Contents
 
-* [Architecture:TBD](Architecture)
+* [Architecture](Architecture)
 * [Sequence Diagrams](Sequence-Diagrams)
 * [Entities](Entities)
