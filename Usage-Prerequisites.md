@@ -134,7 +134,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
   "ProviderName"     : "AWS", 
   "KeyValueInfoList" : [
     {"Key" : "Region", "Value" : "<region>"},
-    {"Key" : "ResourceGroup", "Value" : "<resource group>"}
+    {"Key" : "Zone",   "Value" : "<zone>"}
   ]
 }
 EOF
@@ -162,7 +162,7 @@ $ curl -sX POST  -H "Content-Type: application/json" http://localhost:1024/spide
   "ProviderName"     : "AZURE", 
   "KeyValueInfoList" : [
     {"Key" : "Region", "Value" : "<region>"},
-    {"Key" : "Zone",   "Value" : "<zone>"}
+    {"Key" : "ResourceGroup", "Value" : "<resource group>"}
   ]
 }
 EOF
