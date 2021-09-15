@@ -1,8 +1,8 @@
 ## Build a CLI Tool(cbadm)
 
 ```
-$ git clone https://github.com/cloud-barista/cb-ladybug.git
-$ cd cb-ladybug
+$ git clone https://github.com/cloud-barista/cb-mcks.git
+$ cd cb-mcks
 $ go build -o cbadm src/grpc-api/cbadm/cbadm.go
 $ chmod +x cbadm
 ```
@@ -13,12 +13,12 @@ $ chmod +x cbadm
 cbadm [command]
 ```
 * Available Commands:
-  * cluster     This is a manageable command for cluster
+  * cluster     This is a command for managing cluster
   * completion  generate the autocompletion script for the specified shell
-  * healthy     This is a healthy command for checking ladybug
+  * healthy     This is a command for checking CB-MCKS's health
   * help        Help about any command
-  * node        This is a manageable command for node
-  * version     This is a version command for cbadm
+  * node        This is a command for managing node
+  * version     This is a command to check the version of cbadm
 
 * Flags:
   * -c, --config string   config file (default "./grpc_conf.yaml")

@@ -11,7 +11,7 @@ MCKS는 아래와 같이 3가지의 클라이언트 인터페이스를 제공
 ## Specification and Examples
 ### v0.4.0 (CafeMocha)
 * Jun 2021
-* See [REST API v0.4.0](https://cloud-barista.github.io/rest-api/v0.4.0/ladybug/) page.
+* See [REST API v0.4.0](https://cloud-barista.github.io/rest-api/v0.4.0/mcks/) page.
 ### v0.3.0 (Expresso)
 * Dec 2020
-* See [REST API v0.3.0](https://cloud-barista.github.io/rest-api/v0.3.0/ladybug/) page.
+* See [REST API v0.3.0](https://cloud-barista.github.io/rest-api/v0.3.0/mcks/) page.
