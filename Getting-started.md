@@ -39,7 +39,7 @@ $ nohup ./cb-mcks & > /dev/null
 ### Verify
 
 ```
-$ curl -s  http://localhost:8080/mcks/healthy -o /dev/null -w "code:%{http_code}"
+$ curl -s  http://localhost:1470/mcks/healthy -o /dev/null -w "code:%{http_code}"
 
 code:200
 ```
