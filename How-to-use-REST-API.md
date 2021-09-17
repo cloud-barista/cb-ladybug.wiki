@@ -46,7 +46,7 @@ EOF
 
 * Example
 ```
-$ curl -sX POST -H "Content-Type: application/json" http://localhost:8080/mcks/ns/mcks-demo-ns/clusters  -d @- <<EOF
+$ curl -sX POST -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters  -d @- <<EOF
 {
   "name": "mcks-cluster",
   "config": {
@@ -88,7 +88,7 @@ curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME
 
 * Example
 ```
-$ curl -sX GET -H "Content-Type: application/json" http://localhost:8080/mcks/ns/mcks-demo-ns/clusters/mcks-cluster
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster
 ```
 
 
@@ -105,7 +105,7 @@ curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME
 * Example
 
 ```
-$ curl -sX GET -H "Content-Type: application/json" http://localhost:8080/mcks/ns/mcks-demo-ns/clusters
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters
 ```
 
 
@@ -123,7 +123,7 @@ curl -sX DELETE -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_N
 * Example
 
 ```
-$ curl -sX DELETE -H "Content-Type: application/json" http://localhost:8080/mcks/ns/mcks-demo-ns/clusters/mcks-cluster
+$ curl -sX DELETE -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster
 ```
 
 ## Add a Node
@@ -156,7 +156,7 @@ EOF
 * Example
 
 ```
-$ curl -sX POST -H "Content-Type: application/json" http://localhost:8080/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes -d @- <<EOF
+$ curl -sX POST -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes -d @- <<EOF
 {
   "worker": [
     {
@@ -183,7 +183,7 @@ curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME
 * Example
 
 ```
-$ curl -sX GET -H "Content-Type: application/json" http://localhost:8080/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes/mcks-cluster-worker-1-asefv
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes/mcks-cluster-worker-1-asefv
 ```
 
 
@@ -200,7 +200,7 @@ curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME
 * Example
 
 ```
-$ curl -sX GET -H "Content-Type: application/json" http://localhost:8080/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes
 ```
 
 ## Remove a Node 
@@ -218,5 +218,5 @@ curl -sX DELETE -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_N
 * Example
 
 ```
-$ curl -sX DELETE -H "Content-Type: application/json" http://localhost:8080/mcks/ns/demo-ns/clusters/mcks-cluster/nodes/mcks-cluster-worker-1-asefv
+$ curl -sX DELETE -H "Content-Type: application/json" http://localhost:1470/mcks/ns/demo-ns/clusters/mcks-cluster/nodes/mcks-cluster-worker-1-asefv
 ```
