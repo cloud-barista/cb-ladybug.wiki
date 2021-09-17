@@ -48,7 +48,7 @@ CB-MCKS의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 
     # 연결 정보(config-aws-ap-northeast-1, config-aws-ap-northeast-2) 및 네임스페이스(cb-mcks-ns) 사전 등록 완료
     # 아마존 AWS의 ap-northeast-2에 쿠버네티스 클러스터의 컨트롤 플레인 노드 1개와 워커 노드 1개, 그리고 ap-northeast-1에 워커 노드 1개로 구성된 쿠버네티스 클러스터 생성 요청
 
-    $ curl -sX POST http://localhost:8080/mcks/ns/cb-mcks-ns/clusters \
+    $ curl -sX POST http://localhost:1470/mcks/ns/cb-mcks-ns/clusters \
       -H 'Content-Type: application/json' \
       -d '{ 
           "name": "cluster-01",                                                         
@@ -88,7 +88,7 @@ CB-MCKS의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 
 * API 활용 예시 (참고: [cluster-list.sh](https://github.com/cloud-barista/cb-mcks/blob/master/docs/test/cluster-list.sh))
   * REST API: List Clusters
     ```
-    $ curl -sX GET http://localhost:8080/mcks/ns/cb-mcks-ns/clusters \
+    $ curl -sX GET http://localhost:1470/mcks/ns/cb-mcks-ns/clusters \
       -H 'Content-Type: application/json'
     ```
 
@@ -99,12 +99,12 @@ CB-MCKS의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 
 * API 활용 예시 (참고: [cluster-get.sh](https://github.com/cloud-barista/cb-mcks/blob/master/docs/test/cluster-get.sh))
   * REST API: Get a Cluster
     ```
-    $ curl -sX GET http://localhost:8080/mcks/ns/cb-mcks-ns/clusters/cluster-01 \
+    $ curl -sX GET http://localhost:1470/mcks/ns/cb-mcks-ns/clusters/cluster-01 \
       -H 'Content-Type: application/json'
     ```
   * 쿠버네티스 접속 정보를 kubeconfig.yaml 파일로 저장 예시
     ```
-    $ curl -sX GET http://localhost:8080/mcks/ns/cb-mcks-ns/clusters/cluster-01 \
+    $ curl -sX GET http://localhost:1470/mcks/ns/cb-mcks-ns/clusters/cluster-01 \
       -H 'Content-Type: application/json' | jq -r ".clusterConfig" > kubeconfig.yaml
     ```
 
@@ -114,7 +114,7 @@ CB-MCKS의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 
 * API 활용 예시 (참고: [cluster-delete.sh](https://github.com/cloud-barista/cb-mcks/blob/master/docs/test/cluster-delete.sh))
   * REST API: Delete a Cluster
     ```
-    $ curl -sX DELETE http://localhost:8080/mcks/ns/cb-mcks-ns/clusters/cluster-01 \
+    $ curl -sX DELETE http://localhost:1470/mcks/ns/cb-mcks-ns/clusters/cluster-01 \
       -H 'Content-Type: application/json'
     ```
 
@@ -129,7 +129,7 @@ CB-MCKS의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 
 * API 활용 예시 (참고: [node-add.sh](https://github.com/cloud-barista/cb-mcks/blob/master/docs/test/node-add.sh))
   * REST API: Add Nodes
     ```
-    $ curl -sX POST http://localhost:8080/mcks/ns/cb-mcks-ns/clusters/cluster-01/nodes \
+    $ curl -sX POST http://localhost:1470/mcks/ns/cb-mcks-ns/clusters/cluster-01/nodes \
       -H 'Content-Type: application/json' \
       -d '{ 
           "worker": [
@@ -153,7 +153,7 @@ CB-MCKS의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 
 * API 활용 예시 (참고: [node-list.sh](https://github.com/cloud-barista/cb-mcks/blob/master/docs/test/node-list.sh))
   * REST API: List Nodes
     ```
-    $ curl -sX GET http://localhost:8080/mcks/ns/cb-mcks-ns/clusters/cluster-01/nodes \
+    $ curl -sX GET http://localhost:1470/mcks/ns/cb-mcks-ns/clusters/cluster-01/nodes \
       -H 'Content-Type: application/json'
     ```
 
@@ -163,7 +163,7 @@ CB-MCKS의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 
 * API 활용 예시 (참고: [node-get.sh](https://github.com/cloud-barista/cb-mcks/blob/master/docs/test/node-get.sh))
   * REST API: Get a Node
     ```
-    $ curl -sX GET http://localhost:8080/mcks/ns/cb-mcks-ns/clusters/cluster-01/nodes/cluster-01-cluster-01-w-1-rw7mc \
+    $ curl -sX GET http://localhost:1470/mcks/ns/cb-mcks-ns/clusters/cluster-01/nodes/cluster-01-cluster-01-w-1-rw7mc \
       -H 'Content-Type: application/json'
     ```
 
@@ -173,7 +173,7 @@ CB-MCKS의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치가 
 * API 활용 예시 (참고: [node-remove.sh](https://github.com/cloud-barista/cb-mcks/blob/master/docs/test/node-remove.sh))
   * REST API: Remove a Node
     ```
-    $ curl -sX DELETE http://localhost:8080/mcks/ns/cb-mcks-ns/clusters/cluster-01/nodes/cluster-01-cluster-01-w-1-rw7mc \
+    $ curl -sX DELETE http://localhost:1470/mcks/ns/cb-mcks-ns/clusters/cluster-01/nodes/cluster-01-cluster-01-w-1-rw7mc \
       -H 'Content-Type: application/json'
     ```
 
