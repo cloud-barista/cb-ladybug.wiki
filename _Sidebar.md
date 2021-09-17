@@ -18,4 +18,4 @@
   * [Getting started](Getting-started)
   * [Contribution](Contribution)
 * Test Reports
-  * [v0.4.0-cafemocha-release](CB-MCKS-Café-Mocha-Test-Report)
+  * [v0.4.0-cafemocha-release](CB-Ladybug-Café-Mocha-Test-Report)
