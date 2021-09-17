@@ -46,7 +46,7 @@ services:
   cb-mcks:
     image: cloudbaristaorg/cb-mcks:latest
     ports:
-      - 8080:8080
+      - 1470:1470
     environment:
       - SPIDER_URL=http://cb-spider:1024/spider
       - TUMBLEBUG_URL=http://cb-tumblebug:1323/tumblebug
@@ -88,7 +88,7 @@ $ docker run --rm -d -p 1323:1323 --name cb-tumblebug \
   -v "$(pwd)/data/logs/cb-tumblebug:/app/log" \
   cloudbaristaorg/cb-tumblebug:latest
 
-$ docker run --rm -d -p 8080:8080 --name cb-mcks \
+$ docker run --rm -d -p 1470:1470 --name cb-mcks \
   --link cb-spider:cb-spider \
   --link cb-tumblebug:cb-tumblebug \
   -v "$(pwd)/data/conf/cb-mcks:/data/conf" \
@@ -115,5 +115,5 @@ $ curl -s -w "%{http_code}\n" -o /dev/null http://localhost:1024/spider
 $ curl -s -w "%{http_code}\n" -H "Authorization: Basic $(echo -n default:default | base64)" -o /dev/null http://localhost:1323/tumblebug/ns
 
 # mcks
-$ curl -s -w "%{http_code}\n" -o /dev/null http://localhost:8080/mcks/healthy
+$ curl -s -w "%{http_code}\n" -o /dev/null http://localhost:1470/mcks/healthy
 ```
