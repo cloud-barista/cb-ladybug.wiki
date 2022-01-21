@@ -14,6 +14,7 @@
     * [How to use _CLI Tool_](How-to-use-CLI-Tool)
     * [API Specification](API-Specification)
   * [Supported Cloud Providers](Supported-Cloud-Providers)
+  * [Recommendation](Recommendation)
 * Developer Guide
   * [Getting started](Getting-started)
   * [Contribution](Contribution)
