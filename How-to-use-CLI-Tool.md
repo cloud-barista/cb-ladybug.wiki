@@ -160,7 +160,7 @@ cbadm cluster delete --config ${GRPC_CONFIG} -o json --ns ${NAMESPACE_NAME} --cl
 ./cbadm cluster delete --config src/grpc-api/cbadm/grpc_conf.yaml -o json --ns mcks-demo-ns --cluster mcks-cluster
 ```
 
-## Add a Node
+## Add nodes
 > only worker node
 
 ```
@@ -209,7 +209,7 @@ $ ./cbadm node add --config src/grpc-api/cbadm/grpc_conf.yaml -i json -o json -d
 }'
 ```
 
-## Get a Node
+## Get a node
 
 ```
 cbadm node get --config ${GRPC_CONFIG} -o json --ns ${NAMESPACE_NAME} --cluster ${CLUSTER_NAME} --node ${NODE_NAME}	
@@ -227,7 +227,7 @@ $ ./cbadm node get --config src/grpc-api/cbadm/grpc_conf.yaml -o json --ns mcks-
 ```
 
 
-## Get Nodes
+## Get nodes
 
 ```
 cbadm node list --config ${GRPC_CONFIG} -o json --ns ${NAMESPACE_NAME} --cluster ${CLUSTER_NAME}
@@ -243,7 +243,7 @@ cbadm node list --config ${GRPC_CONFIG} -o json --ns ${NAMESPACE_NAME} --cluster
 $ ./cbadm node list --config src/grpc-api/cbadm/grpc_conf.yaml -o json --ns mcks-demo-ns --cluster mcks-cluster
 ```
 
-## Remove a Node 
+## Remove a node 
 > only worker node
 
 ```
