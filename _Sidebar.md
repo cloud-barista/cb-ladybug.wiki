@@ -15,6 +15,8 @@
     * [API Specification](API-Specification)
   * [Supported Cloud Providers](Supported-Cloud-Providers)
   * [Recommendation](Recommendation)
+  * [Installing Addons](Installing-Addons)
+
 * Developer Guide
   * [Getting started](Getting-started)
   * [Contribution](Contribution)
