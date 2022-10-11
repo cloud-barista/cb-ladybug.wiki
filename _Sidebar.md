@@ -18,6 +18,3 @@
 * Developer Guide
   * [Getting started](Getting-started)
   * [Contribution](Contribution)
-* Test Reports
-  * [v0.5.0-affogato-release](CB-MCKS-Affogato-Test-Report)
-  * [v0.4.0-cafemocha-release](CB-Ladybug-Café-Mocha-Test-Report)
