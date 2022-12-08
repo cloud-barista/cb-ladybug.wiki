@@ -29,7 +29,7 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 * 클러스터 생성시 주요 입력 정보는 다음과 같다.
   * name: 생성할 클러스터 이름. 예시) cluster-01
   * kubernetes: 쿠버네티스 생성시 적용될 부가 설정 정보
-    * networkCni: kilo 또는 canal 중 선택. 예시) kilo
+    * networkCni: kilo 또는 canal 중 선택 (멀티클라우드 타입), flannel 또는 calico 중 선택 (싱글클라우드 타입). 예시) kilo
     * podCidr: 쿠버네티스 내 파드 객체에서 사용할 CIDR. 예시) 10.244.0.0/16
     * serviceCidr: 쿠버네티스 내 서비스 객체에서 사용할 CIDR. 예시) 10.96.0.0/12
     * serviceDnsDomain: 쿠버네티스 내 서비스 DNS Domain. 예시) cluster.local
