@@ -43,8 +43,8 @@ services:
       - ./data/conf/cb-tumblebug:/app/conf
       - ./data/data/cb-tumblebug:/app/meta_db/dat
       - ./data/logs/cb-tumblebug:/app/log
-  cb-mcks:
-    image: cloudbaristaorg/cb-mcks:latest
+  cb-ladybug:
+    image: cloudbaristaorg/cb-ladybug:latest
     ports:
       - 1470:1470
     environment:
@@ -55,8 +55,8 @@ services:
       - cb-spider
       - cb-tumblebug
     volumes:
-      - ./data/conf/cb-mcks:/data/conf
-      - ./data/data/cb-mcks:/data/meta_db/dat
+      - ./data/conf/cb-ladybug:/data/conf
+      - ./data/data/cb-ladybug:/data/meta_db/dat
 EOF
 ```
 
@@ -88,20 +88,20 @@ $ docker run --rm -d -p 1323:1323 --name cb-tumblebug \
   -v "$(pwd)/data/logs/cb-tumblebug:/app/log" \
   cloudbaristaorg/cb-tumblebug:latest
 
-$ docker run --rm -d -p 1470:1470 --name cb-mcks \
+$ docker run --rm -d -p 1470:1470 --name cb-ladybug\
   --link cb-spider:cb-spider \
   --link cb-tumblebug:cb-tumblebug \
-  -v "$(pwd)/data/conf/cb-mcks:/data/conf" \
-  -v "$(pwd)/data/data/cb-mcks:/data/meta_db/dat" \
+  -v "$(pwd)/data/conf/cb-ladybug:/data/conf" \
+  -v "$(pwd)/data/data/cb-ladybug:/data/meta_db/dat" \
   -e SPIDER_URL=http://cb-spider:1024/spider \
   -e TUMBLEBUG_URL=http://cb-tumblebug:1323/tumblebug \
   -e CBSTORE_ROOT=/data \
-  cloudbaristaorg/cb-mcks:0.4.0
+  cloudbaristaorg/cb-ladybug:0.4.0
 ```
 
 * clean-up
 ```
-$ docker stop cb-mcks cb-tumblebug cb-spider
+$ docker stop cb-ladybugcb-tumblebug cb-spider
 ```
 
 
@@ -114,6 +114,6 @@ $ curl -s -w "%{http_code}\n" -o /dev/null http://localhost:1024/spider
 # tumblebug
 $ curl -s -w "%{http_code}\n" -H "Authorization: Basic $(echo -n default:default | base64)" -o /dev/null http://localhost:1323/tumblebug/ns
 
-# mcks
-$ curl -s -w "%{http_code}\n" -o /dev/null http://localhost:1470/mcks/healthy
+# ladybug
+$ curl -s -w "%{http_code}\n" -o /dev/null http://localhost:1470/ladybug/healthy
 ```
