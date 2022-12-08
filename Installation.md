@@ -101,7 +101,7 @@ $ docker run --rm -d -p 1470:1470 --name cb-ladybug\
 
 * clean-up
 ```
-$ docker stop cb-ladybugcb-tumblebug cb-spider
+$ docker stop cb-ladybug cb-tumblebug cb-spider
 ```
 
 
