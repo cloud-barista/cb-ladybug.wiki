@@ -12,9 +12,9 @@
 
   | Provider                | CSP codes | Version           |
   |-------------------------|-----------|-------------------|
-  | Amazon Web Services     | AWS       | in development    |
-  | OpenStack Platform      | OPENSTACK | in development    |
-  | NaverCloudPlatform(VPC) | NCPVPC    | in development    |
+  | Amazon Web Services     | AWS       | under development |
+  | OpenStack Platform      | OPENSTACK | under development |
+  | NaverCloudPlatform(VPC) | NCPVPC    | under development |
 
 ## Plan
 
