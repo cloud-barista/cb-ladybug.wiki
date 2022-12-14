@@ -9,6 +9,15 @@ MCKS는 아래와 같이 3가지의 클라이언트 인터페이스를 제공
   * REST API를 위한 별도 라이브러리를 제공하지 않으며, 개발 언어별 REST 표준 라이브러리를 활용할 수 있다.
 
 ## Specification and Examples
+
+### v0.7.0 (Cortado)
+* Dec 2022
+* See [REST API v0.7.0](https://cloud-barista.github.io/cb-mcks-api-web/?url=https://raw.githubusercontent.com/cloud-barista/cb-mcks/master/src/docs/v0.7.0.yaml) page.
+
+### v0.6.0 (Cafe Latte)
+* Jun 2022
+* See [REST API v0.6.0](https://cloud-barista.github.io/rest-api/v0.6.0/mcks/) page.
+
 ### v0.5.0 (Affogato)
 * Dec 2021
 * See [REST API v0.5.0](https://cloud-barista.github.io/rest-api/v0.5.0/mcks/) page.
