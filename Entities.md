@@ -24,6 +24,9 @@ Ref: https://github.com/cloud-barista/cb-mcks/blob/master/docs/design/entity.md
     networkCni: "",
     label: "",
     installMonAgent: "",
+    loadbalancer: "",
+    etcd:"",
+    k8sVersion: "",
     description: "",
     createdTime: "",
     nodes: [
@@ -56,6 +59,7 @@ Ref: https://github.com/cloud-barista/cb-mcks/blob/master/docs/design/entity.md
   }
 ```
 
+
 ---
 ## Cluster
 > 클러스터 정보
@@ -74,9 +78,14 @@ Ref: https://github.com/cloud-barista/cb-mcks/blob/master/docs/design/entity.md
 |cpLeader           |control plane leader 노드명   |string |                                     |
 |networkCni         |network CNI 정보             |string |                                     |
 |label              |label                       |string |                                     |
+|loadbalancer       |loadbalancer                |string |                                     |
+|etcd               |etcd                        |string |                                     |
 |installMonAgent    |모니터링 에이전트 설치 여부        |string | yes/no (no가 아니면 설치)              |
 |description        |description                 |string |                                     |
 |createdTime        |생성일자                      |string |                                     |
+|k8sVersion         |쿠버네티스버전                  |string |                                     |
+
+
 
 ### ClusterPhase
 > 프로비저닝 단계
@@ -102,6 +111,8 @@ Ref: https://github.com/cloud-barista/cb-mcks/blob/master/docs/design/entity.md
 * CreateVmSpecFailedReason : VM 타입 생성 실패
 * SetupBoostrapFailedReason : OS 기본 패키지 설치 실패
 * SetupHaproxyFailedReason : HAProxy 설치 실패
+* CreateNLBFailedReason : NLB 생성 실패
+* InitExternalEtcdFailedReason : External Etcd 설치 실패
 * InitControlPlaneFailedReason : ControlPlane Init. 실패
 * SetupNetworkCNIFailedReason : Network CNI 설치 실패
 * JoinControlPlaneFailedReason : ControlPlane join 실패
@@ -110,16 +121,16 @@ Ref: https://github.com/cloud-barista/cb-mcks/blob/master/docs/design/entity.md
 ## Node
 > 클러스터의 노드 정보
 
-|속성           |이름               |타입   |비고                 |
-|---            |---                |---    |---                  |
-|kind           |종류               |string |Node                 |
-|name           |노드명             |string |mcis vm 이름과 동일  |
-|credential     |private key        |string |                     |
-|publicIp       |공인 IP            |string |                     |
-|role           |역할               |string |control-plane/worker |
-|spec           |spec               |string |                     |
-|csp            |csp 정보           |string |                     |
-|createdTime    |생성일자            |string |                    |
-|cspLabel       |CSP Label         |string |<label_key>=<label_value> |
-|regionLabel    |Region Label      |string |<label_key>=<label_value> |
-|zoneLabel      |Zone Label        |string |<label_key>=<label_value> |
+|속성           |이름           |타입     |비고                      |
+|---            |---          |---    |---                       |
+|kind           |종류          |string |Node                      |
+|name           |노드명         |string |mcis vm 이름과 동일         |
+|credential     |private key  |string |                          |
+|publicIp       |공인 IP       |string |                          |
+|role           |역할          |string |control-plane/worker      |
+|spec           |spec         |string |                          |
+|csp            |csp 정보      |string |                          |
+|createdTime    |생성일자       |string |                          |
+|cspLabel       |CSP Label    |string |<label_key>=<label_value> |
+|regionLabel    |Region Label |string |<label_key>=<label_value> |
+|zoneLabel      |Zone Label   |string |<label_key>=<label_value> |
