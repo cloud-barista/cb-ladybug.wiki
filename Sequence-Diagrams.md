@@ -4,7 +4,7 @@
 
 * [Create a cluster](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/cloud-barista/cb-mcks/master/docs/design/cluster-create.puml)
 
-![Create a cluster](https://user-images.githubusercontent.com/35829386/207534096-f34e5503-4261-4c63-acb6-20bfb47df9c0.png)
+![Create a cluster](https://user-images.githubusercontent.com/35829386/207535893-6d6b6fd3-3f2b-4404-8902-f957a0152602.png)
 
 *[Delete a cluster](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/cloud-barista/cb-mcks/master/docs/design/cluster-delete.puml)
 
