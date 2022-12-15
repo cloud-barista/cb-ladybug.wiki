@@ -1,12 +1,8 @@
-## Prerequisites
- * 추가할 csp에 계정 생성 및 필요한 credential 생성
-    * [https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/connect-config](https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/connect-config) 참고
-​
- * 사용할 region 및 spec 정보 확인
-    * [https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/conf.env](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/conf.env) 참고
+## 준비
+ * [CSP 별 connection-config 스크립트](https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/connect-config) 에서 CSP 계정 및 Credential을 생성합니다.
+ * [CB-Tumblebug conf.env](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/conf.env) 에서 Region 및 Spec 정보 확인 합니다.
 
-
-## 소스 수정
+## 개요
 
 신규 CSP 지원 시 아래와 같이 소스 코드 및 테스트 스크립트를 수정합니다.
 
@@ -21,9 +17,9 @@
   * docs/test/batch-register-cloud-info.sh : credential 변수 추가합니다.
   * docs/test/connectioninfo-create.sh : CSP 별 credential 정보를 등록하는 스크립트 추가합니다.
 
-### 소스 코드
+## 소스 코드
 
-#### src/core/app/const.go
+### src/core/app/const.go
 
 * 신규 CSP 상수를 추가합니다.
 
@@ -31,7 +27,7 @@
 CSP_NHNCLOUD  CSP = "nhncloud"
 ```
 
-#### src/core/model/types.go
+### src/core/model/types.go
 * Node struct 의 `enums` 에 csp 명을 추가합니다.
 
 ```
@@ -44,7 +40,7 @@ type Node struct {
 }
 ```
 
-#### src/core/service/csp.go
+### src/core/service/csp.go
 
 * CSP의 Ubuntu18.04 이미지 아이디 상수를 정의합니다.
 
@@ -77,7 +73,7 @@ case app.CSP_NCP:
 ```
 
 
-#### src/core/service/mcir.go
+### src/core/service/mcir.go
 
 * `CreateIfNotExist()` 함수 CSP 파라메터 검증 로직 수정합니다.
 
@@ -86,9 +82,9 @@ case app.CSP_NCP:
 for _, c := range []string{string(app.CSP_AWS), string(app.CSP_GCP), string(app.CSP_AZURE), string(app.CSP_ALIBABA), string(app.CSP_TENCENT), string(app.CSP_OPENSTACK), string(app.CSP_IBM), string(app.CSP_CLOUDIT), string(app.CSP_NCPVPC), string(app.CSP_NCP), string(app.CSP_NHNCLOUD)}
 ```
 
-### 테스트 스크립트
+## 테스트 스크립트
 ​
-#### docs/test/conf.env
+### docs/test/conf.env
 
 * driver 환경변수를 정의합니다.
 
@@ -97,7 +93,7 @@ export c_NHNCLOUD_DRIVER="nhncloud-driver-v1.0"
 ```
 
 
-#### docs/test/batch-register-cloud-info.sh
+### docs/test/batch-register-cloud-info.sh
 
 * CSP credential 환경변수 추가합니다.
 
