@@ -6,15 +6,15 @@
 * haproxy v1.7
 
 ### Kubernetes
-* Version : 1.18.9
+* Supported Version : 1.23.x(default), 1.18.x
 * Network CNI
   * [Kilo](https://github.com/squat/kilo) v0.3.1 
   * [Canal](https://github.com/projectcalico/canal) (Calico v3.18.5 + Flannel v0.14.0)
 
 
-## MCKS 논리 구성 요소
+## CB-Ladybug 논리 구성 요소
 
-MCKS 구성요소들에 대한 논리적 오브젝트 다이어그램입니다.
+CB-Ladybug 구성요소들에 대한 논리적 오브젝트 다이어그램입니다.
 
 ![Object Diagram](https://user-images.githubusercontent.com/35829386/131611830-a915626b-8906-495f-a2eb-8d16aad1f89c.png)
 
@@ -25,7 +25,7 @@ MCKS 구성요소들에 대한 논리적 오브젝트 다이어그램입니다.
 
 ## 클러스터 런타임 환경
 
-MCKS는 3가지 종류의 쿠버네티스 클라우드 런타임 환경 모델을 제공합니다.
+CB-Ladybug는 3가지 종류의 쿠버네티스 클라우드 런타임 환경 모델을 제공합니다.
 
 ![runtime model](https://user-images.githubusercontent.com/35829386/132299939-f4b8cbb6-7857-4e71-8d7b-ceb7659c92fd.png)
 
@@ -34,9 +34,30 @@ MCKS는 3가지 종류의 쿠버네티스 클라우드 런타임 환경 모델�
 * 멀티 클라우드 -멀티 리전 모델 : 콘트롤플레인과 워커노드가 멀티 클라우드 - 멀티 리전에 배치되는 모델입니다. 
 * 콘트롤플레인은 하나의 리전에만 배치 가능합니다.
 
-## 콘트롤플레인 High Availability 구성
+## Control-Plane High Availability
 
-MCKS 는 haproxy 를 활용하여 콘트롤플레인 HA(high availability)를 제공합니다.
+CB-Ladybug는 haproxy / nlb (loadbalancer) 2가지의 콘트롤플레인 HA(high availability)를 제공합니다.
 
-![mcks cluster HA](https://user-images.githubusercontent.com/35829386/132300345-3ab3b8e7-64c1-4228-abcc-485b5b0e78ab.png)
+![ha](https://user-images.githubusercontent.com/35829386/207750285-f5bd0a43-cd3b-43ed-b28a-6e3c98651dc8.png)
+
+
+
+## ETCD topology
+
+CB-Ladybug는 statcked/external 2가지 etcd topology 를 제공합니다.
+
+
+### Statcked etcd topology
+![statcked](https://user-images.githubusercontent.com/35829386/207749753-e43e4004-fd0d-4af1-9767-7ce3a845fa8b.png)
+
+### External etcd topology
+![external](https://user-images.githubusercontent.com/35829386/207749819-02945fc5-0186-45b8-92d9-2b87a154e49f.png)
+
+## StorageClass
+
+CB-Ladybug는 NetworkFielSystem StorageClass 지원합니다.
+
+![nfs-storageclass](https://user-images.githubusercontent.com/35829386/207750906-aded1d96-3944-4eff-a2e0-c1739803b6d1.png)
+
+
 
