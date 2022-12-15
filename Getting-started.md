@@ -11,8 +11,8 @@
 ### Clone
 
 ```
-$ git clone https://github.com/cloud-barista/cb-mcks.git
-$ cd cb-mcks
+$ git clone https://github.com/cloud-barista/cb-ladybug.git
+$ cd cb-ladybug
 $ go get -v all
 ```
 
@@ -27,19 +27,19 @@ $ go run src/main.go
 ### Build and Execute
 
 ```
-$ go build -o cb-mcks src/main.go
+$ go build -o cb-ladybug src/main.go
 ```
 
 ```
 $ export CBLOG_ROOT="$(pwd)"
 $ export CBSTORE_ROOT="$(pwd)"
-$ nohup ./cb-mcks & > /dev/null
+$ nohup ./cb-ladybug & > /dev/null
 ```
 
 ### Verify
 
 ```
-$ curl -s  http://localhost:1470/mcks/healthy -o /dev/null -w "code:%{http_code}"
+$ curl -s  http://localhost:1470/ladybug/healthy -o /dev/null -w "code:%{http_code}"
 
 code:200
 ```
