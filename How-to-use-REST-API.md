@@ -1,3 +1,4 @@
+> https://raw.githubusercontent.com/cloud-barista/cb-mcks/master/src/docs/swagger.yaml
 
 ## Create a cluster
 
