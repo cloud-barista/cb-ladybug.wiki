@@ -8,8 +8,12 @@
 ### Kubernetes
 * Supported Version : 1.23.x(default), 1.18.x
 * Network CNI
-  * [Kilo](https://github.com/squat/kilo) v0.3.1 
-  * [Canal](https://github.com/projectcalico/canal) (Calico v3.18.5 + Flannel v0.14.0)
+  * Multi-Cloud Type MCKS
+    * [Kilo](https://github.com/squat/kilo) v0.3.1 
+    * [Canal](https://github.com/projectcalico/canal) (Calico v3.18.5 + Flannel v0.14.0)
+  * Single-Cloud Type MCKS
+    * [Flannel](https://github.com/flannel-io/flannel) v0.19.0 
+    * [Calico](https://github.com/projectcalico/canal) v0.3.1 (beta)
 
 
 ## CB-Ladybug 논리 구성 요소
