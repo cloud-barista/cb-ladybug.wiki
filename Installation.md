@@ -96,7 +96,7 @@ $ docker run --rm -d -p 1470:1470 --name cb-ladybug\
   -e SPIDER_URL=http://cb-spider:1024/spider \
   -e TUMBLEBUG_URL=http://cb-tumblebug:1323/tumblebug \
   -e CBSTORE_ROOT=/data \
-  cloudbaristaorg/cb-ladybug:0.4.0
+  cloudbaristaorg/cb-ladybug:latest
 ```
 
 * clean-up
