@@ -1,4 +1,4 @@
-> https://raw.githubusercontent.com/cloud-barista/cb-mcks/master/src/docs/swagger.yaml
+> https://raw.githubusercontent.com/cloud-barista/cb-ladybug/master/src/docs/swagger.yaml
 
 ## Create a cluster
 
@@ -49,7 +49,7 @@ EOF
 ```
 
 * URL
-  * BASE_URL : MCKS Root URL
+  * BASE_URL : Cb-Ladybug Root URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
 
 * Values
@@ -69,9 +69,9 @@ EOF
 
 * Example
 ```
-$ curl -sX POST -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters  -d @- <<EOF
+$ curl -sX POST -H "Content-Type: application/json" http://localhost:1470/ladybug/ns/demo-ns/clusters  -d @- <<EOF
 {
-  "name": "mcks-cluster",
+  "name": "cluster-1",
   "description": "",
   "label": "",
   "config": {
@@ -124,13 +124,13 @@ curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME
 ```
 
 * URL
-  * BASE_URL : MCKS Root URL
+  * BASE_URL : Cb-Ladybug Root URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
-  * CLUSTER_NAME : MCKS 클러스터 이름
+  * CLUSTER_NAME : 클러스터 이름
 
 * Example
 ```
-$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/ladybug/ns/demo-ns/clusters/cluster-1
 ```
 
 
@@ -141,13 +141,13 @@ curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME
 ```
 
 * URL
-  * BASE_URL : MCKS Root URL
+  * BASE_URL : Cb-Ladybug Root URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
 
 * Example
 
 ```
-$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/ladybug/ns/demo-ns/clusters
 ```
 
 
@@ -158,14 +158,14 @@ curl -sX DELETE -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_N
 ```
 
 * URL
-  * BASE_URL : MCKS Root URL
+  * BASE_URL : Cb-Ladybug Root URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
-  * CLUSTER_NAME : MCKS 클러스터 이름
+  * CLUSTER_NAME : 클러스터 이름
 
 * Example
 
 ```
-$ curl -sX DELETE -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster
+$ curl -sX DELETE -H "Content-Type: application/json" http://localhost:1470/ladybug/ns/demo-ns/clusters/cluster-1
 ```
 
 ## Add a Node
@@ -190,9 +190,9 @@ EOF
 ```
 
 * URL
-  * BASE_URL : MCKS Root URL
+  * BASE_URL : Cb-Ladybug Root URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
-  * CLUSTER_NAME : MCKS 클러스터 이름
+  * CLUSTER_NAME : 클러스터 이름
 * Values
   * Connection info. Name : Cloud-Barista Cloud Connection Info.
   * Node Count : 추가할 노드 갯수 _(ex.)_ 1,3,5, ...
@@ -202,7 +202,7 @@ EOF
 * Example
 
 ```
-$ curl -sX POST -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes -d @- <<EOF
+$ curl -sX POST -H "Content-Type: application/json" http://localhost:1470/ladybug/ns/demo-ns/clusters/cluster-1/nodes -d @- <<EOF
 {
   "controlPlane": [
     {
@@ -236,15 +236,15 @@ EOF
 curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME}/clusters/${CLUSTER_NAME}/nodes/${NODE_NAME}
 ```
 * URL
-  * BASE_URL : MCKS Root URL
+  * BASE_URL : Cb-Ladybug Root URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
-  * CLUSTER_NAME : MCKS 클러스터 이름
+  * CLUSTER_NAME : 클러스터 이름
   * NODE_NAME : 노드 이름
 
 * Example
 
 ```
-$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes/mcks-cluster-worker-1-asefv
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/ladybug/ns/demo-ns/clusters/cluster-1/nodes/cluster-worker-1-asefv
 ```
 
 
@@ -254,14 +254,14 @@ $ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns
 curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME}/clusters/${CLUSTER_NAME}/nodes
 ```
 * URL
-  * BASE_URL : MCKS Root URL
+  * BASE_URL : CB-Ladybug Root URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
-  * CLUSTER_NAME : MCKS 클러스터 이름
+  * CLUSTER_NAME : 클러스터 이름
 
 * Example
 
 ```
-$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes
+$ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/ladybug/ns/demo-ns/clusters/cluster-1/nodes
 ```
 
 ## Remove a Node 
@@ -271,13 +271,13 @@ $ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/mcks/ns
 curl -sX DELETE -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME}/clusters/${CLUSTER_NAME}/nodes/${NODE_NAME}
 ```
 * URL
-  * BASE_URL : MCKS Root URL
+  * BASE_URL : CB-Ladybug Root URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
-  * CLUSTER_NAME : MCKS 클러스터 이름
+  * CLUSTER_NAME : 클러스터 이름
   * NODE_NAME : 노드 이름
 
 * Example
 
 ```
-$ curl -sX DELETE -H "Content-Type: application/json" http://localhost:1470/mcks/ns/demo-ns/clusters/mcks-cluster/nodes/mcks-cluster-worker-1-asefv
+$ curl -sX DELETE -H "Content-Type: application/json" http://localhost:1470/ladybug/ns/demo-ns/clusters/cluster-1/nodes/cluster-worker-1-asefv
 ```
