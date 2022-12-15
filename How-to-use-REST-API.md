@@ -9,19 +9,19 @@ curl -sX POST -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAM
   "label": "",
   "description": "",
   "config": {
-    "installMonAgent": "<yes/no>",
+    "installMonAgent": "<Install Y/N dragonfly agent>",
     "kubernetes": {
-      "version": "<1.23.*/1.18.*>"
-      "etcd": "<local/external>",
-      "loadbalancer": "",
+      "version": "<Supported Kubernetes Version>"
+      "etcd": "<ETCD topology>",
+      "loadbalancer": "<Loadbalancer>",
       "networkCni": "<Network CNI addon>",
       "podCidr": "<Pod CIDR>",
       "serviceCidr": "<Service CIDR>",
       "serviceDnsDomain": "<Service DNS Domain>"
       "storageclass": {
         "nfs": {
-          "path": "<nfs path>",
-          "server": "<nfs ip address>"
+          "path": "<NFS path>",
+          "server": "<NFS ip address>"
         }
       },
     }
