@@ -1,6 +1,6 @@
 ## 준비
  * CB-Tumblebug [conf.env](https://github.com/cloud-barista/cb-tumblebug/blob/main/src/testclient/scripts/conf.env) 에서 CSP별 Region 및 Spec 정보 확인 합니다.
- * CB-Spider[Connection-config 스크립트](https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/connect-config)를 활용하여 Driver, Credential, Region, Connection Config를 생성합니다.
+ * CB-Spider [Connection-config 스크립트](https://github.com/cloud-barista/cb-spider/tree/master/api-runtime/rest-runtime/test/connect-config)를 활용하여 Driver, Credential, Region, Connection Config를 생성합니다.
 
 ## 개요
 
