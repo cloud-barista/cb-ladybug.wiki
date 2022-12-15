@@ -19,4 +19,5 @@
 
 * Developer Guide
   * [Getting started](Getting-started)
+  * [Support new CSP](Guidance-of-developers-of-support-new-CSP)
   * [Contribution](Contribution)
