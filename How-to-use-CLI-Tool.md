@@ -189,11 +189,6 @@ $ cbadm config add-context cfg1 \
  --mcks_endpoint localhost:6834 \
  --mcks_sample_rate 1  \
  --mcks_service_name grpc_mcks_client \
- --spider_server_addr localhost:2048 \
- --spider_timeout 1000s \
- --spider_endpoint localhost:6832 \
- --spider_sample_rate 1  \
- --spider_service_name grpc_spider_client
 
 $ cbadm config get-context ${CONTEXT_NAME}
 $ cbadm config delete-context ${CONTEXT_NAME}
