@@ -7,15 +7,15 @@
 신규 CSP 지원 시 아래와 같이 소스 코드 및 테스트 스크립트를 수정합니다.
 
 * 소스 코드
-  * src/core/app/const.go : CSP 상수 추가합니다.
-  * src/core/model/types.go : Node struct 에 csp 이름을 추가합니다.
-  * src/core/service/csp.go : CSP의 Ubuntu 18.08 이미지 스펙 아이디를 정의하고 할당될 CIDR 대역을 정의 합니다.
-  * src/core/service/mcir.go : CSP 파라메터 검증 로직을 수정합니다.
+  * `src/core/app/const.go` : CSP 상수를 추가합니다.
+  * `src/core/model/types.go` : Node struct 에 csp 이름을 추가합니다.
+  * `src/core/service/csp.go` : CSP의 Ubuntu 18.08 이미지 스펙 아이디를 정의하고 할당될 CIDR 대역을 정의 합니다.
+  * `src/core/service/mcir.go` : CSP 파라메터 검증 로직을 수정합니다.
 
 * 테스트 스크립트
-  * docs/test/conf.env : driver 이름 추가합니다.
-  * docs/test/batch-register-cloud-info.sh : credential 변수 추가합니다.
-  * docs/test/connectioninfo-create.sh : CSP 별 credential 정보를 등록하는 스크립트 추가합니다.
+  * `docs/test/conf.env` : driver이름 환경변수를 추가합니다.
+  * `docs/test/batch-register-cloud-info.sh` : credential 환경변수를 추가합니다.
+  * `docs/test/connectioninfo-create.sh` : CSP 별 credential 정보를 등록하는 로직을 추가합니다.
 
 ## 소스 코드
 
