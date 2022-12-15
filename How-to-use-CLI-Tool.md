@@ -1,8 +1,8 @@
 ## Build a CLI Tool(cbadm)
 
 ```
-$ git clone https://github.com/cloud-barista/cb-mcks.git
-$ cd cb-mcks
+$ git clone https://github.com/cloud-barista/cb-ladybug.git
+$ cd cb-ladybug
 $ go build -o cbadm src/grpc-api/cbadm/cbadm.go
 $ mv ./cbadm /usr/local/bin/cbadm
 $ chmod +x cbadm
@@ -19,7 +19,7 @@ cbadm [command]
   * create      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  This is a create command
   * delete      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  This is a delete command
   * get         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  This is a get command
-  * healthy     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This is a checking CB-MCKS's health command
+  * healthy     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This is a checking CB-Ladybug's health command
   * help        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; Help about any command
   * version     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This is a command to check the version of cbadm
 
@@ -184,11 +184,11 @@ $ cbadm config view
 ```
 $ cbadm config add-context cfg1 \
  --namespace cb-ns \
- --mcks_server_addr 127.0.0.1:50254 \
- --mcks_timeout 1000s \
- --mcks_endpoint localhost:6834 \
- --mcks_sample_rate 1  \
- --mcks_service_name grpc_mcks_client \
+ --ladybug_server_addr 127.0.0.1:50254 \
+ --ladybug_timeout 1000s \
+ --ladybug_endpoint localhost:6834 \
+ --ladybug_sample_rate 1  \
+ --ladybug_service_name grpc_ladybug_client \
 
 $ cbadm config get-context ${CONTEXT_NAME}
 $ cbadm config delete-context ${CONTEXT_NAME}
