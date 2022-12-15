@@ -5,28 +5,44 @@
 curl -sX POST -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME}/clusters  -d @- <<EOF
 {
   "name": "<Cluster Name>",
+  "label": "",
+  "description": "",
   "config": {
+    "installMonAgent": "<yes/no>",
     "kubernetes": {
+      "version": "<1.23.*/1.18.*>"
+      "etcd": "<local/external>",
+      "loadbalancer": "",
       "networkCni": "<Network CNI addon>",
       "podCidr": "<Pod CIDR>",
       "serviceCidr": "<Service CIDR>",
       "serviceDnsDomain": "<Service DNS Domain>"
+      "storageclass": {
+        "nfs": {
+          "path": "<nfs path>",
+          "server": "<nfs ip address>"
+        }
+      },
     }
   },
-  "controlPlane": [
-    {
-      "connection": "<Connection info. Name>",
-      "count": <Node Count>,
-      "spec": "<CSP Machine Spec.>"
+  "controlPlane": [{
+    "connection": "<Connection info. Name>",
+    "count": <Node Count>,
+    "spec": "<CSP Machine Spec.>",
+    "rootDisk": {
+      "type": "defalut",
+      "size": "defalut"
+    },
+  }],
+  "worker": [{
+    "connection": "<Connection info. Name>",
+    "count": <Node Count>,
+    "spec": "<CSP Machine Spec.>",
+    "rootDisk": {
+      "type": "defalut",
+      "size": "defalut"
     }
-  ],
-  "worker": [
-    {
-      "connection": "<Connection info. Name>",
-      "count": <Node Count>,
-      "spec": "<CSP Machine  Spec.>"
-    }
-  ]
+  }]
 }
 EOF
 ```
@@ -43,36 +59,61 @@ EOF
   * Connection info. Name : Cloud-Barista Cloud Connection Info.
   * Node Count : 생성할 노드 갯수 _(ex.)_ 1,3,5, ...
   * CSP Machine Sepc. : CSP별 VM 인스턴스 타입  _(ex.)_ t2.medium, n1-standard-2, Standard_B2s, ..
+  * Install Y/N dragonfly agent : CB-Dragonfly Agent 설치 여부 ("yes", "no", default:"no")
+  * Supported Kubernetes Version : 쿠버네티스 버전 ("1.23.* / 1.18.*)
+  * ETCD topology : ETCD 토플로지 ("local", "external", default:"local")
+  * Loadbalancer : Control-plane Loadbalancer ("haproxy", "nlb", default:"haproxy")
+  * NFS path : NetworkFileSystem 패스
+  * NFS ip address : NetworkFileSystem IP주소
 
 * Example
 ```
 $ curl -sX POST -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters  -d @- <<EOF
 {
   "name": "mcks-cluster",
+  "description": "",
+  "label": "",
   "config": {
+    "installMonAgent": "no",
     "kubernetes": {
+      "version": "1.23.13"
+      "etcd": "local",
+      "loadbalancer": "haproxy",
       "networkCni": "kilo",
       "podCidr": "10.244.0.0/16",
       "serviceCidr": "10.96.0.0/12",
-      "serviceDnsDomain": "cluster.local"
+      "serviceDnsDomain": "cluster.local",
+      "storageclass": {
+        "nfs": {
+          "path": "/nfs/data",
+          "server": "163.154.154.89"
+        }
+      }
     }
   },
   "controlPlane": [
     {
-      "connection": "config-aws-ap-northeast-1",
-      "count": 1,
+      "connection": "config-aws-ap-northeast-2",
+      "count": 3,
+      "rootDisk": {
+        "size": "default",
+        "type": "default"
+      },
       "spec": "t2.medium"
     }
   ],
   "worker": [
     {
-      "connection": "config-gcp-asia-northeast3",
+      "connection": "config-aws-ap-northeast-2",
       "count": 3,
-      "spec": "n1-standard-2"
+      "rootDisk": {
+        "size": "default",
+        "type": "default"
+      },
+      "spec": "t2.medium"
     }
   ]
-}
-EOF
+}EOF
 ```
 
 ## Get a cluster
@@ -136,7 +177,11 @@ curl -sX POST -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAM
     {
       "connection": "<Connection info. Name>",
       "count": <Node Count>,
-      "spec": "<CSP Machine Sepc>"
+      "spec": "<CSP Machine Sepc>",
+      "rootDisk": {
+        "size": "default",
+        "type": "default"
+      },
     }
   ]
 }
@@ -158,11 +203,26 @@ EOF
 ```
 $ curl -sX POST -H "Content-Type: application/json" http://localhost:1470/mcks/ns/mcks-demo-ns/clusters/mcks-cluster/nodes -d @- <<EOF
 {
+  "controlPlane": [
+    {
+      "connection": "config-aws-ap-northeast-2",
+      "count": 3,
+      "rootDisk": {
+        "size": "default",
+        "type": "default"
+      },
+      "spec": "t2.medium"
+    }
+  ],
   "worker": [
     {
-      "connection": "config-azure-koreacentral",
-      "count": 1,
-      "spec": "Standard_B2s"
+      "connection": "config-aws-ap-northeast-2",
+      "count": 3,
+      "rootDisk": {
+        "size": "default",
+        "type": "default"
+      },
+      "spec": "t2.medium"
     }
   ]
 }
