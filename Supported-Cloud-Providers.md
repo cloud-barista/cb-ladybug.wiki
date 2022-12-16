@@ -1,22 +1,22 @@
 ## Supported
 
-### Multi-Cloud Type CB-Ladybug
+### Multi-Cloud Type MCKS
  
-  | Provider                       | CSP codes | Version             |
-  |--------------------------------|-----------|---------------------|
-  | Amazon Web Services            | AWS       | v0.3.0 (espresso)   |
-  | Google Cloud Platform          | GCP       | v0.3.0 (espresso)   |
-  | Microsoft Azure                | AZURE     | v0.4.0 (cafe mocha) |
-  | Openstack                      | OPENSTACK | v0.5.0 (affogato)   |
-  | Alibaba Cloud                  | ALIBABA   | v0.5.0 (affogato)   |
-  | Tencent Cloud                  | TENCENT   | v0.5.0 (affogato)   |
-  | IBM Cloud                      | IBM       | v0.6.0 (cafe latte) |
-  | Cloudit                        | CLOUDIT   | v0.6.0 (cafe latte) |
-  | Naver Cloud Platform (Classic) | NCP       | v0.7.0 (cortado)    |
-  | Naver Cloud Platform (VPC)     | NCPVPC    | v0.7.0 (cortado)    |
-  | NHN Cloud                      | NHNCLOUD  | v0.7.0 (cortado)    |
+  | Provider                       | CSP codes | Version                      |
+  |--------------------------------|-----------|------------------------------|
+  | Amazon Web Services            | AWS       | v0.3.0 (espresso) or later   |
+  | Google Cloud Platform          | GCP       | v0.3.0 (espresso) or later   |
+  | Microsoft Azure                | AZURE     | v0.4.0 (cafe mocha) or later |
+  | Openstack                      | OPENSTACK | v0.5.0 (affogato) or later   |
+  | Alibaba Cloud                  | ALIBABA   | v0.5.0 (affogato) or later   |
+  | Tencent Cloud                  | TENCENT   | v0.5.0 (affogato) or later   |
+  | IBM Cloud                      | IBM       | v0.6.0 (cafe latte) or later |
+  | Cloudit                        | CLOUDIT   | v0.6.0 (cafe latte) or later |
+  | Naver Cloud Platform (Classic) | NCP       | v0.7.0 (cortado) or later    |
+  | Naver Cloud Platform (VPC)     | NCPVPC    | v0.7.0 (cortado) or later    |
+  | NHN Cloud                      | NHNCLOUD  | v0.7.0 (cortado) or later    |
 
-### Single-Cloud Type CB-Ladybug
+### Single-Cloud Type MCKS
 
   | Provider                | CSP codes | Version           |
   |-------------------------|-----------|-------------------|
@@ -24,11 +24,12 @@
   | OpenStack Platform      | OPENSTACK | under development |
   | NaverCloudPlatform(VPC) | NCPVPC    | under development |
 
+
+
 ## Plan
 
-
-### Single-Cloud Type CB-Ladybug
+### Single-Cloud Type MCKS
 
   | Provider              | CSP codes | Version           |
   |-----------------------|-----------|-------------------|
-  | NHN Cloud             | NHN       |                   |
+  | NHN Cloud             | NHNCLOUD  |                   |
