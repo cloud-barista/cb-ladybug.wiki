@@ -18,11 +18,11 @@
 
 ### Single-Cloud Type MCKS
 
-  | Provider                | CSP codes | Version           |
-  |-------------------------|-----------|-------------------|
-  | Amazon Web Services     | AWS       | under development |
-  | OpenStack Platform      | OPENSTACK | under development |
-  | NaverCloudPlatform(VPC) | NCPVPC    | under development |
+  | Provider                   | CSP codes | Version           |
+  |----------------------------|-----------|-------------------|
+  | Amazon Web Services        | AWS       | under development |
+  | Openstack                  | OPENSTACK | under development |
+  | Naver Cloud Platform (VPC) | NCPVPC    | under development |
 
 
 
