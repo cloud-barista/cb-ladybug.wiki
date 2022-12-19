@@ -14,7 +14,10 @@
   * Single-Cloud Type MCKS
     * [Flannel](https://github.com/flannel-io/flannel) v0.19.0 
     * [Calico](https://github.com/projectcalico/canal) v0.3.1 (beta)
-
+* Cloud-Controller Manager
+  * Single-Cloud Type MCKS
+    * [AWS cloud provider](https://github.com/kubernetes/cloud-provider-aws/) v1.23.1
+    * [Openstack cloud provider](https://github.com/kubernetes/cloud-provider-openstack) v1.23.4
 
 ## CB-Ladybug 논리 구성 요소
 
