@@ -49,7 +49,7 @@ EOF
 ```
 
 * URL
-  * BASE_URL : Cb-Ladybug Root URL
+  * BASE_URL : CB-Ladybug Base URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
 
 * Values
@@ -124,7 +124,7 @@ curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME
 ```
 
 * URL
-  * BASE_URL : Cb-Ladybug Root URL
+  * BASE_URL : CB-Ladybug Base URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
   * CLUSTER_NAME : 클러스터 이름
 
@@ -141,7 +141,7 @@ curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME
 ```
 
 * URL
-  * BASE_URL : Cb-Ladybug Root URL
+  * BASE_URL : CB-Ladybug Base URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
 
 * Example
@@ -158,7 +158,7 @@ curl -sX DELETE -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_N
 ```
 
 * URL
-  * BASE_URL : Cb-Ladybug Root URL
+  * BASE_URL : CB-Ladybug Base URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
   * CLUSTER_NAME : 클러스터 이름
 
@@ -190,7 +190,7 @@ EOF
 ```
 
 * URL
-  * BASE_URL : Cb-Ladybug Root URL
+  * BASE_URL : CB-Ladybug Base URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
   * CLUSTER_NAME : 클러스터 이름
 * Values
@@ -236,7 +236,7 @@ EOF
 curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME}/clusters/${CLUSTER_NAME}/nodes/${NODE_NAME}
 ```
 * URL
-  * BASE_URL : Cb-Ladybug Root URL
+  * BASE_URL : CB-Ladybug Base URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
   * CLUSTER_NAME : 클러스터 이름
   * NODE_NAME : 노드 이름
@@ -254,7 +254,7 @@ $ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/ladybug
 curl -sX GET -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME}/clusters/${CLUSTER_NAME}/nodes
 ```
 * URL
-  * BASE_URL : CB-Ladybug Root URL
+  * BASE_URL : CB-Ladybug Base URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
   * CLUSTER_NAME : 클러스터 이름
 
@@ -271,7 +271,7 @@ $ curl -sX GET -H "Content-Type: application/json" http://localhost:1470/ladybug
 curl -sX DELETE -H "Content-Type: application/json" ${BASE_URL}/ns/${NAMESPACE_NAME}/clusters/${CLUSTER_NAME}/nodes/${NODE_NAME}
 ```
 * URL
-  * BASE_URL : CB-Ladybug Root URL
+  * BASE_URL : CB-Ladybug Base URL
   * NAMESPACE_NAME : Cloud-Barista 네임스페이스 이름
   * CLUSTER_NAME : 클러스터 이름
   * NODE_NAME : 노드 이름
