@@ -1,7 +1,7 @@
 ## Client Interface
 CB-Ladybug는 아래와 같이 3가지의 클라이언트 인터페이스를 제공
 
-* CLI Tool (cbaddm)
+* CLI Tool (cbadm)
   * 터미널 환경 사용자를 위한 CLI 도구인 cbadm을 제공한다. 
   * cbadm은 yaml 또는 json 형식의 입출력을 선택적으로 활용이 가능하다.
 * REST API
