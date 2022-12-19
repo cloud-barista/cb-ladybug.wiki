@@ -29,6 +29,9 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
 * 클러스터 생성시 주요 입력 정보는 다음과 같다.
   * name: 생성할 클러스터 이름. 예시) cluster-01
   * kubernetes: 쿠버네티스 생성시 적용될 부가 설정 정보
+    * version: 설치할 쿠버네티스 버전으로, 1.23.x 또는 1.18.y 중 선택. 예시) 1.23.14
+    * etcd: ETCD 토폴로지로, local 또는 external 중 선택. 예시) local
+    * loadbalancer: 컨트롤 플레인의 HA 제공 방식으로, haproxy 또는 nlb 중 선택. 예시) haproxy
     * networkCni: kilo 또는 canal 중 선택 (멀티클라우드 타입), flannel 또는 calico 중 선택 (싱글클라우드 타입). 예시) kilo
     * podCidr: 쿠버네티스 내 파드 객체에서 사용할 CIDR. 예시) 10.244.0.0/16
     * serviceCidr: 쿠버네티스 내 서비스 객체에서 사용할 CIDR. 예시) 10.96.0.0/12
@@ -36,10 +39,12 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
   * controlPlane: 쿠버네티스의 컨트롤 플레인 노드 구성 정보로, 서로 다른 클라우드 상에 컨트롤 플레인 노드들로도 구성이 가능함. 여러 개의 컨트롤 플레인 노드가 설정되면 HAProxy가 설치되어 가용성을 제공함
     * connection: 컨트롤 플레인 노드가 생성될 클라우드 접속 정보. 예시) 예시) config-aws-ap-northeast-2
     * count: 컨트롤 플레인 노드의 수. 예시) 1
+    * rootDisk: 컨트롤 플레인 노드의 루트 디스크 크기와 타입. 예시) default
     * spec: 컨트롤 플레인 노드들의 사양이며, 해당 클라우드에서 제공되는 사양 정보가 기재되어야 함. 예시) t2.medium
   * worker: 쿠버네티스의 워커 노드 구성 정보로, 서로 다른 클라우드 상에 워커 노드들로도 구성이 가능함
     * connection: 워커 노드가 생성될 클라우드 접속 정보. 예시) config-aws-ap-northeast-1
     * count: 워커 노드의 수. 예시) 1
+    * rootDisk: 워커 노드의 루트 디스크 크기와 타입. 예시) default
     * spec: 워커 노드들의 사양이며, 해당 클라우드에서 제공되는 사양 정보가 기재되어야 함. 예시) t2.small
   * 각 노드의 이름은 클러스터 이름을 기반으로 자동 생성된다.
 * API 활용 예시 (참고: [cluster-create.sh](https://github.com/cloud-barista/cb-ladybug/blob/master/docs/test/cluster-create.sh))
@@ -54,6 +59,9 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
           "name": "cluster-01",                                                         
           "config": {
               "kubernetes": { 
+                  "version": "1.23.14"
+                  "etcd": "local",
+                  "loadbalancer": "haproxy",
                   "networkCni": "kilo",
                   "podCidr": "10.244.0.0/16",                                                 
                   "serviceCidr": "10.96.0.0/12",
@@ -64,6 +72,10 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
               {
               "connection": "config-aws-ap-northeast-2",                                
               "count": 1, 
+              "rootDisk": {
+                "size": "default",
+                "type": "default"
+              },
               "spec": "t2.medium" 
               } 
           ], 
@@ -71,11 +83,19 @@ CB-Ladybug의 구동을 위해서는 먼저 CB-Spider와 CB-Tumblebug의 설치�
               { 
               "connection": "config-aws-ap-northeast-1", 
               "count": 1, 
+              "rootDisk": {
+                "size": "default",
+                "type": "default"
+              },
               "spec": "t2.small" 
               },
               { 
               "connection": "config-aws-ap-northeast-2", 
               "count": 1, 
+              "rootDisk": {
+                "size": "default",
+                "type": "default"
+              },
               "spec": "t2.small" 
               } 
           ]
