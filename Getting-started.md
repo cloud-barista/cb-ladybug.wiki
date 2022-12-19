@@ -1,12 +1,11 @@
 ### Preparation
 
-* Golang 1.16.+ ([Download and install](https://golang.org/doc/install))
+* Golang 1.19.+ ([Download and install](https://golang.org/doc/install))
 
 ### Dependencies
 
-* CB-Tumblebug [v0.4.0](https://github.com/cloud-barista/cb-tumblebug/releases/tag/v0.4.0)
-* CB-Spider [v0.4.0](https://github.com/cloud-barista/cb-spider/releases/tag/v0.4.0)
-
+* CB-Tumblebug [v0.7.0](https://github.com/cloud-barista/cb-tumblebug/releases/tag/v0.7.0)
+* CB-Spider [v0.7.0](https://github.com/cloud-barista/cb-spider/releases/tag/v0.7.0)
 
 ### Clone
 
