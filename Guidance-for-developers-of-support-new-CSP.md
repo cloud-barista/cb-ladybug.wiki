@@ -45,30 +45,30 @@ type Node struct {
 * CSP의 Ubuntu18.04 이미지 아이디 상수를 정의합니다.
 
 ```
-const (
-  ...
-  NCP_IMAGE_ID     = "SPSW0LINUX000130"
-  ...
-)
+var nhnImageMap = map[string]string{
+  "KR1": "5396655e-166a-4875-80d2-ed8613aa054f", //판교
+  "KR2": "71893505-923c-4982-b0eb-844eb520661c", //평촌
+ "JP1": "ca69fad9-92f3-4c9b-a6e4-7e8b0e4d3a58", //일본
+}
 ```
+
 
 * `getCSPImageId()` 함수에서 CSP의 이미지 아이디를 리턴하도록 수정합니다.
 
 ```
-if csp == app.CSP_GCP {
-  ...
-} else if csp == app.CSP_NCP {
-  return NCP_IMAGE_ID, nil
-} else if  ....
+} else if csp == app.CSP_NHNCLOUD  {
+ ....
+}
 ```
+
 
 * `getCSPCidrBlock()` 함수에서 CSP별로 할당할 CIDR 대역을 중복되지 않도록 정의하고 리턴처리힙니다.
 
 ```
 switch csp {
  ...
-case app.CSP_NCP:
-  return fmt.Sprintf("192.168.%d.0/24", 90+rand.Intn(10))
+case app.CSP_NHNCLOUD:
+  return fmt.Sprintf("192.168.%d.0/24", 100+rand.Intn(10))
 }
 ```
 
