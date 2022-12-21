@@ -24,7 +24,7 @@
 * 신규 CSP 상수를 추가합니다.
 
 ```
-CSP_NHNCLOUD  CSP = "nhncloud"
+CSP_ACLOUD  CSP = "Acloud"
 ```
 
 ### src/core/model/types.go
@@ -34,8 +34,8 @@ CSP_NHNCLOUD  CSP = "nhncloud"
 type Node struct {
   Model
   ...
-  //Csp   app.CSP  `json:"csp" enums:"aws,gcp,azure,alibaba,tencent,openstack,ibm,cloudit,ncp,ncpvpc"`
-  Csp  app.CSP  `json:"csp" enums:"aws,gcp,azure,alibaba,tencent,openstack,ibm,cloudit,ncp,ncpvpc,nhncloud"`
+  //Csp   app.CSP  `json:"csp" enums:"aws,gcp,azure,alibaba,tencent,openstack,ibm,cloudit"`
+  Csp  app.CSP  `json:"csp" enums:"aws,gcp,azure,alibaba,tencent,openstack,ibm,cloudit,acloud"`
   ...
 }
 ```
@@ -45,10 +45,10 @@ type Node struct {
 * CSP의 Ubuntu18.04 이미지 아이디 상수를 정의합니다.
 
 ```
-var nhnImageMap = map[string]string{
-  "KR1": "5396655e-166a-4875-80d2-ed8613aa054f", //판교
-  "KR2": "71893505-923c-4982-b0eb-844eb520661c", //평촌
- "JP1": "ca69fad9-92f3-4c9b-a6e4-7e8b0e4d3a58", //일본
+var acloudImageMap = map[string]string{
+  "KR1": "5396655e-166a-4875-80d2-ed8613aa054f", //한국1
+  "KR2": "71893505-923c-4982-b0eb-844eb520661c", //한국2
+  "JP1": "ca69fad9-92f3-4c9b-a6e4-7e8b0e4d3a58", //일본
 }
 ```
 
@@ -56,7 +56,7 @@ var nhnImageMap = map[string]string{
 * `getCSPImageId()` 함수에서 CSP의 이미지 아이디를 리턴하도록 수정합니다.
 
 ```
-} else if csp == app.CSP_NHNCLOUD  {
+} else if csp == app.CSP_ACLOUD  {
  ....
 }
 ```
@@ -67,8 +67,8 @@ var nhnImageMap = map[string]string{
 ```
 switch csp {
  ...
-case app.CSP_NHNCLOUD:
-  return fmt.Sprintf("192.168.%d.0/24", 100+rand.Intn(10))
+case app.CSP_ACLOUD:
+  return fmt.Sprintf("192.168.%d.0/24", 200+rand.Intn(10))
 }
 ```
 
@@ -78,8 +78,8 @@ case app.CSP_NHNCLOUD:
 * `CreateIfNotExist()` 함수 CSP 파라메터 검증 로직 수정합니다.
 
 ```
-//for _, c := range []string{string(app.CSP_AWS), string(app.CSP_GCP), string(app.CSP_AZURE), string(app.CSP_ALIBABA), string(app.CSP_TENCENT), string(app.CSP_OPENSTACK), string(app.CSP_IBM), string(app.CSP_CLOUDIT), string(app.CSP_NCPVPC), string(app.CSP_NCP)}
-for _, c := range []string{string(app.CSP_AWS), string(app.CSP_GCP), string(app.CSP_AZURE), string(app.CSP_ALIBABA), string(app.CSP_TENCENT), string(app.CSP_OPENSTACK), string(app.CSP_IBM), string(app.CSP_CLOUDIT), string(app.CSP_NCPVPC), string(app.CSP_NCP), string(app.CSP_NHNCLOUD)}
+//for _, c := range []string{string(app.CSP_AWS), string(app.CSP_GCP), string(app.CSP_AZURE), string(app.CSP_ALIBABA), string(app.CSP_TENCENT), string(app.CSP_OPENSTACK), string(app.CSP_IBM), string(app.CSP_CLOUDIT)}
+for _, c := range []string{string(app.CSP_AWS), string(app.CSP_GCP), string(app.CSP_AZURE), string(app.CSP_ALIBABA), string(app.CSP_TENCENT), string(app.CSP_OPENSTACK), string(app.CSP_IBM), string(app.CSP_CLOUDIT), string(app.CSP_ACLOUD)}
 ```
 
 ## 테스트 스크립트
@@ -89,7 +89,7 @@ for _, c := range []string{string(app.CSP_AWS), string(app.CSP_GCP), string(app.
 * driver 환경변수를 정의합니다.
 
 ```
-export c_NHNCLOUD_DRIVER="nhncloud-driver-v1.0"
+export c_ACLOUD_DRIVER="acloud-driver-v1.0"
 ```
 
 
@@ -98,62 +98,62 @@ export c_NHNCLOUD_DRIVER="nhncloud-driver-v1.0"
 * CSP credential 환경변수 추가합니다.
 
 ``` 
-# NHN Cloud
-export NHN_IDENTITY_ENDPOINT="https://api-identity.infrastructure.cloud.toast.com"
-export NHN_USERNAME="XXX@XXXXX.XXX"
-export NHN_PASSWORD="XXXXXX" 
-export NHN_TENANT_ID="xxxxxxxxxxxxxxxxxxxxxx"
-export NHN_DOMAINNAME="default"
-export NHN_REGION="KR1"
-export NHN_ZONE="kr-pub-a"
+# A Cloud
+export ACLOUD_IDENTITY_ENDPOINT="https://api-identity.acloud.com"
+export ACLOUD_USERNAME="XXX@XXXXX.XXX"
+export ACLOUD_PASSWORD="XXXXXX" 
+export ACLOUD_TENANT_ID="xxxxxxxxxxxxxxxxxxxxxx"
+export ACLOUD_DOMAINNAME="default"
+export ACLOUD_REGION="KR1"
+export ACLOUD_ZONE="kr-zone-a"
 ​
-./connectioninfo-create.sh NHNCLOUD
+./connectioninfo-create.sh ACLOUD
 ```
 
 ### docs/test/connectioninfo-create.sh
 
-* CSP 별 credential 정보 등록 로직을 추가합니다. (NHN CLOUD 예제 참조)
+* CSP 별 credential 정보 등록 로직을 추가합니다. (ACLOUD 예제 참조)
 
 ```
-# NHNCLOUD
-if [ "${v_CSP}" == "NHNCLOUD" ]; then
+# ACLOUD
+if [ "${v_CSP}" == "ACLOUD" ]; then
 ​
     if [ "${v_OPTION}" != "add" ]; then
 ​
-        v_NHNCLOUD_ENDPOINT="${NHN_IDENTITY_ENDPOINT}"
-        if [ "${v_NHNCLOUD_ENDPOINT}" == "" ]; then
-            read -e -p "Identity Endpoint ? [예:https://api-identity.infrastructure.cloud.toast.com] : "  v_NHNCLOUD_ENDPOINT
-            if [ "${v_NHNCLOUD_ENDPOINT}" == "" ]; then echo "[ERROR] missing <nhncloud identity endpoint>"; exit -1;fi
+        v_ACLOUD_ENDPOINT="${ACLOUD_IDENTITY_ENDPOINT}"
+        if [ "${v_ACLOUD_ENDPOINT}" == "" ]; then
+            read -e -p "Identity Endpoint ? [예:https://api-identity.acloud.com] : "  v_ACLOUD_ENDPOINT
+            if [ "${v_ACLOUD_ENDPOINT}" == "" ]; then echo "[ERROR] missing <acloud identity endpoint>"; exit -1;fi
         fi
 ​
-        v_NHNCLOUD_USERNAME="${NHN_USERNAME}"
-        if [ "${v_NHNCLOUD_USERNAME}" == "" ]; then
-            read -e -p "Username ? [예:mcks] : "  v_NHNCLOUD_USERNAME
-            if [ "${v_NHNCLOUD_USERNAME}" == "" ]; then echo "[ERROR] missing <nhncloud username>"; exit -1;fi
+        v_ACLOUD_USERNAME="${ACLOUD_USERNAME}"
+        if [ "${v_ACLOUD_USERNAME}" == "" ]; then
+            read -e -p "Username ? [예:mcks] : "  v_ACLOUD_USERNAME
+            if [ "${v_ACLOUD_USERNAME}" == "" ]; then echo "[ERROR] missing <acloud username>"; exit -1;fi
         fi
 ​
-        v_NHNCLOUD_PASSWORD="${NHN_PASSWORD}"
-        if [ "${v_NHNCLOUD_PASSWORD}" == "" ]; then
-            read -e -p "Password ? [예:asdfqwer12] : "  v_NHNCLOUD_PASSWORD
-            if [ "${v_NHNCLOUD_PASSWORD}" == "" ]; then echo "[ERROR] missing <nhncloud password>"; exit -1;fi
+        v_ACLOUD_PASSWORD="${ACLOUD_PASSWORD}"
+        if [ "${v_ACLOUD_PASSWORD}" == "" ]; then
+            read -e -p "Password ? [예:asdfqwer12] : "  v_ACLOUD_PASSWORD
+            if [ "${v_ACLOUD_PASSWORD}" == "" ]; then echo "[ERROR] missing <acloud password>"; exit -1;fi
         fi
 ​
-        v_NHNCLOUD_TENANT_ID="${NHN_TENANT_ID}"
-        if [ "${v_NHNCLOUD_TENANT_ID}" == "" ]; then
-            read -e -p "Tenant Id ? [예:edfasdfsasdff] : "  v_NHNCLOUD_TENANT_ID
-            if [ "${v_NHNCLOUD_TENANT_ID}" == "" ]; then echo "[ERROR] missing <nhncloud tenant id>"; exit -1;fi
+        v_ACLOUD_TENANT_ID="${ACLOUD_TENANT_ID}"
+        if [ "${v_ACLOUD_TENANT_ID}" == "" ]; then
+            read -e -p "Tenant Id ? [예:edfasdfsasdff] : "  v_ACLOUD_TENANT_ID
+            if [ "${v_ACLOUD_TENANT_ID}" == "" ]; then echo "[ERROR] missing <aloud tenant id>"; exit -1;fi
         fi
 ​
-        v_NHNCLOUD_DOMAIN="${NHN_DOMAINNAME}"
-        if [ "${v_NHNCLOUD_DOMAIN}" == "" ]; then
-            read -e -p "Domain Name ? [예:default] : "  v_NHNCLOUD_DOMAIN
-            if [ "${v_NHNCLOUD_DOMAIN}" == "" ]; then echo "[ERROR] missing <nhncloud domainname>"; exit -1;fi
+        v_ACLOUD_DOMAIN="${ACLOUD_DOMAINNAME}"
+        if [ "${v_ACLOUD_DOMAIN}" == "" ]; then
+            read -e -p "Domain Name ? [예:default] : "  v_ACLOUD_DOMAIN
+            if [ "${v_ACLOUD_DOMAIN}" == "" ]; then echo "[ERROR] missing <acloud domainname>"; exit -1;fi
         fi
 ​
     fi
 ​
     # region
-    v_REGION="${NHN_REGION}"
+    v_REGION="${ACLOUD_REGION}"
     if [ "${v_REGION}" == "" ]; then
         read -e -p "region ? [예:KR1] : "  v_REGION
         if [ "${v_REGION}" == "" ]; then echo "[ERROR] missing region"; exit -1;fi
@@ -174,28 +174,28 @@ if [ "${v_CSP}" == "NHNCLOUD" ]; then
 fi
 ```
 ```
-elif [ "${v_CSP}" == "NHNCLOUD" ]; then
+elif [ "${v_CSP}" == "ACLOUD" ]; then
 echo "- Zone                        is '${v_ZONE}'"
-echo "- nhncloud_identity_endpoint 	is '${v_NHNCLOUD_ENDPOINT}'"
-echo "- nhncloud_username  			is '${v_NHNCLOUD_USERNAME}'"
-echo "- nhncloud_password  			is '${v_NHNCLOUD_PASSWORD}'"
-echo "- nhncloud_domainname			is '${v_NHNCLOUD_DOMAIN}'"
-echo "- nhncloud_tenantid		 	is '${v_NHNCLOUD_TENANT_ID}'"
+echo "- acloud_identity_endpoint 	is '${v_ACLOUD_ENDPOINT}'"
+echo "- acloud_username  		is '${v_ACLOUD_USERNAME}'"
+echo "- acloud_password  		is '${v_ACLOUD_PASSWORD}'"
+echo "- acloud_domainname		is '${v_ACLOUD_DOMAIN}'"
+echo "- acloud_tenantid		 	is '${v_ACLOUD_TENANT_ID}'"
   fi
 ```
 ```
-elif [ "${v_CSP}" == "NHNCLOUD" ]; then
+elif [ "${v_CSP}" == "ACLOUD" ]; then
   curl -sX DELETE ${c_URL_SPIDER}/credential/${NM_CREDENTIAL} -H "${c_CT}" -o /dev/null -w "CREDENTIAL.delete():%{http_code}\n"
   curl -sX POST   ${c_URL_SPIDER}/credential                  -H "${c_CT}" -o /dev/null -w "CREDENTIAL.regist():%{http_code}\n" -d @- <<EOF
   {
   "CredentialName":"${NM_CREDENTIAL}",
   "ProviderName":"${v_CSP}",
   "KeyValueInfoList": [
-    {"Key":"IdentityEndpoint", "Value":"${v_NHNCLOUD_ENDPOINT}"},
-    {"Key":"Username", "Value":"${v_NHNCLOUD_USERNAME}"},
-    {"Key":"Password", "Value":"${v_NHNCLOUD_PASSWORD}"},
-    {"Key":"DomainName", "Value":"${v_NHNCLOUD_DOMAIN}"},
-    {"Key":"TenantId", "Value":"${v_NHNCLOUD_TENANT_ID}"}
+    {"Key":"IdentityEndpoint", "Value":"${v_ACLOUD_ENDPOINT}"},
+    {"Key":"Username", "Value":"${v_ACLOUD_USERNAME}"},
+    {"Key":"Password", "Value":"${v_ACLOUD_PASSWORD}"},
+    {"Key":"DomainName", "Value":"${v_ACLOUD_DOMAIN}"},
+    {"Key":"TenantId", "Value":"${v_ACLOUD_TENANT_ID}"}
   ]
   }
 EOF
