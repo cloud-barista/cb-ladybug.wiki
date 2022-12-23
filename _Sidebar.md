@@ -21,3 +21,6 @@
   * [Getting started](Getting-started)
   * [Support new CSP](Guidance-for-developers-of-support-new-CSP)
   * [Contribution](Contribution)
+
+* Test Reports
+  * [Release v.0.7.0](Test-Reports-for-v0.7.0-Release)
